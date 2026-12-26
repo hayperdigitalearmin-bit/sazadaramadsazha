@@ -15,5 +15,7 @@
     "duplicate_submission_blocked": true,
     "redirect_is_not_payment_confirmation": true
   },
-  "query_parameters": ["order_id"]
+  "query_parameters": [
+    "order_id"
+  ]
 }
