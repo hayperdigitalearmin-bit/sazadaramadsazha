@@ -1,39 +1,61 @@
-# NOVA Project Operating System
+# Daramadsazan Space — Project Operating System
 
-This repository is the first implementation reference for the Daramadsazha project family. Each project must be treated as a separate business unit.
+## Product boundary
+Daramadsazan Space is a digital-services marketplace and creative studio. It is separate from Telegram Hub, Telegram Mini App, AIVerse Wallet and other projects. Shared payment destination preference does not merge products or data.
 
-## Project isolation
-- Assign every project a stable project_id, owner/admin allowlist, public landing URL, repository, hosting project, data store, payment adapter and social accounts.
-- Never share customer records, payment credentials, API secrets, analytics exports or collaborator access across projects by default.
-- Maintain a project registry. A repository is not automatically a live project; verify its product, deployment and owner before adding it to recurring operations.
+## Service taxonomy
+The service catalog is data-driven in `lib/catalog.ts`. Main categories and subcategories each have a dedicated static route:
+- `/services/<category>/`
+- `/services/<category>/<subcategory>/`
+
+Every template describes its audience, scope and deliverables. Prices and delivery dates remain quote-based until validated.
 
 ## Daily revenue discovery
-For each verified active project, research demand, competitors and customer questions. Select one non-duplicate revenue category or subcategory per day. Produce evidence, target buyer, offer, pricing hypothesis, landing-page copy, FAQ and SEO metadata. Add low-risk catalog/content changes only after inspecting the current source. Production deploys, price changes, payment logic, authentication, database schema and legal claims require a separate review.
+The existing daily portfolio automation is the scheduled owner of the revenue-discovery cycle. Add this product to the verified project registry and run its own independent record:
+- inspect market evidence and alternatives;
+- propose one non-duplicate revenue offer per active project when evidence supports it;
+- label original concepts as hypotheses, not market findings;
+- write a brief, buyer, MVP, pricing hypothesis, acquisition channel, KPI, costs and stop criteria;
+- prepare a branch-only implementation proposal and tests;
+- never merge, deploy, publish or spend without separate approval.
+
+Suggested offer families for this marketplace: fixed-scope service packages, monthly maintenance, creative production bundles, vetted specialist matching, and B2B integration services. A revenue hypothesis is not a forecast.
 
 ## Advertising workflow
-Prepare two distinct organic campaigns per day, one morning and one evening. Adapt copy and creative to each platform. Use existing brand assets and free quotas first. Never fabricate reviews, results, scarcity, discounts or capabilities. Prevent duplicate posts and respect platform rate limits. Publish only through a connected account when the connector explicitly permits the action; otherwise leave a ready-to-approve draft. Never buy ads, boost posts or incur charges without explicit approval.
+The existing daily video-ad automation owns campaign drafts. Add Daramadsazan Space as a separate brand/project:
+- one campaign per daily run, with its own script, CTA, copy and visual direction;
+- claims must match verified product features;
+- do not claim orders, payment processing, escrow, designer availability or customer results until verified;
+- store media only if it was actually generated and uploaded;
+- publish externally only after explicit owner approval and a connected authorized channel.
 
-## Talent and partnership pipeline
-For each project identify missing roles: designers, developers, video/music producers, marketers, sales affiliates and strategic partners. Research public professional profiles and organizations. Keep evidence, fit, public contact route, risk notes and status. Prepare role descriptions, intake criteria, outreach drafts and non-binding agreement drafts. Do not send outreach, share private information, grant repository access, promise payment/revenue share, accept terms or sign contracts without explicit approval.
+## Designer and marketer onboarding
+The current `/join` page is a front-end prototype. It does not submit or persist personal data.
+Production onboarding requires:
+1. server-side form endpoint and database;
+2. email verification and identity/portfolio review appropriate to the role;
+3. privacy notice, consent, data-retention and deletion process;
+4. role-specific review queues and audit events;
+5. separate customer, designer, marketer and admin permissions;
+6. fraud controls and duplicate lead attribution checks.
 
-## Contract checklist
-Drafts should identify parties, project, scope, deliverables, milestones, acceptance criteria, fees or revenue share, invoicing, IP ownership/licensing, confidentiality, data handling, subcontracting, termination, dispute handling and governing law. Clearly label unknown details as placeholders. Legal review may be needed before signature.
+## Contracts
+`/contracts` explains agreement families and the approval workflow. Production contract generation should create drafts only, with placeholders for parties, jurisdiction, scope, deliverables, acceptance, IP/license, confidentiality, data, payment, tax, termination and dispute resolution. Send or e-sign only after explicit approval of the exact recipient and final version.
 
-## Payment safety
-- Calculate order totals server-side and bind every invoice to a unique order reference.
-- Display amount and currency before redirecting to a verified hosted checkout.
-- Verify payment server-to-server with a signed webhook or provider verification API.
-- Make settlement and fulfilment idempotent; log provider transaction ID, amount, currency and status.
-- Keep secrets in hosting environment variables. Never commit secrets or trust a browser redirect as proof of payment.
-- Validate merchant eligibility, country, residence, sanctions rules, supported network/token, fees and refund flow. Never bypass provider restrictions.
-- The requested ing.ng URL is a destination preference, not proof of a functioning checkout. Do not route a payment button there until an actual order-specific payment flow and verification are tested.
+## Payment and settlement
+The configured destination remains `https://www.daramadsaza.ing.ng`. Live redirect remains disabled until:
+- the exact HTTPS host is reachable and certificate-valid;
+- the destination accepts the unique `order_id`;
+- the destination retrieves the authoritative invoice amount/currency from its own server-side order record;
+- customer confirmation, idempotency, payment verification and reconciliation are tested.
 
-## Admin and security
-- Protect /admin with real server-side authentication and an explicit admin allowlist.
-- Google OAuth may be implemented after the owner connects and configures a supported identity provider. Do not present a disabled or mock button as working login.
-- Do not claim ChatGPT account login is available unless a supported OAuth product flow is configured.
-- Use least-privilege access, MFA where available, audit logs, CSRF protections, rate limits and secure session cookies.
-- No production credentials, private keys or customer secrets in source control.
+The redirect is not payment confirmation. Do not collect card data, private keys or seed phrases. Do not represent a display-only payment directory as a processor or escrow. Use a regulated payment/escrow provider only after merchant-country eligibility, KYC, fees, payout, refunds, sanctions and legal terms are verified.
 
-## Daily operating record
-For each project record: verified status, market evidence, revenue idea, ad drafts/posts and URLs, talent candidates, outreach approval status, contract draft status, files changed, deployment status, payment blockers and next action.
+## Static hosting
+The app is configured for Next.js static export. It can be built with `npm run build`; output is `out/`. Cloudflare Pages supports static Next.js export with build command `npx next build` and output directory `out`. Custom-domain connection requires DNS control. The current `ing.ng` name is a free subdomain, not a separately registered apex domain.
+
+## Security and truthfulness
+- Do not commit secrets, customer data or payment credentials.
+- No live checkout, production login, stored registration, payout or e-signature is implied by the prototype.
+- Admin route is still a placeholder; protect server-side APIs and data before launch.
+- A UI, file or passing build does not prove a live service, successful payment or legal validity.
