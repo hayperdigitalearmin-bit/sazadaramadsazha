@@ -2,10 +2,10 @@
 Updated: 2026-12-27
 
 ## Verified implementation status
-- GitHub repository: `hayperdigitalearmin-bit/sazadaramadsazha`, default branch `main`; GitHub connector has admin/push access.
+- GitHub repository: `hayperdigitalearmin-bit/sazadaramadsazha`, default branch `main`; GitHub connector has admin/push access. Source updates are committed, but Vercel's Git app cannot access the repository yet.
 - Vercel project `daramadsazha` exists. Its existing project record has no linked Git repository (`repo: null`).
 - Vercel's Git integration rejected linking this repository with `repo_no_access`; do not retry until the repository is granted to the Vercel GitHub App/installation.
-- A preview deployment was created directly from the committed source snapshot: `dpl_91WF1JEddEQY9aHFVd8JB1ZYak4s`; build status must be checked before sharing as usable.
+- A preview deployment was created directly from the source snapshot: `dpl_91WF1JEddEQY9aHFVd8JB1ZYak4s` (READY; build passed). A second preview containing the expanded 11-category homepage is building as `dpl_DvnduUq88ZhvVavHSYCmVYqmZ22B`.
 - Supabase project `daramadsazha` is active in `eu-central-1`: `tnpxthlwdqlnpaxufbrd`.
 - Vercel environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` were added for production, preview and development. No service-role key is present in client configuration.
 - Database contains 11 service categories, 11 active services and 11 quote-based starter products, plus order_items.
