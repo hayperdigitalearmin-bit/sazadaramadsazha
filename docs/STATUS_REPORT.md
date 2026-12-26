@@ -28,7 +28,7 @@ Date: 2026-12-27
 2. Vercel project has SSO protection enabled for preview deployments. The preview may require a Vercel team login.
 3. No owner account exists yet in the new Supabase Auth project. Owner must register at `/order`; then assign the admin role via a trusted database operation. Never share the password.
 4. Supabase Auth site URL and allowed redirect URLs still need to be set for the final site address.
-5. Bamin address `https://www.daramadsaza.ing.ng` is recorded as the intended payment destination, but API/payment-link/webhook verification is still outstanding. Checkout is deliberately not enabled.
+5. The official ing.ng documentation describes `*.ing.ng` subdomains, identity/wallet endpoints and signed webhooks; `payment.received` is listed for the Pro pay-link wallet. This does not establish a general card/bank payment gateway or prove that the supplied address can create order-specific payment links. The supplied address is also a subdomain, not an independent root domain. Checkout is deliberately not enabled. See https://www.ing.ng/agents.
 6. Telegram bot token and WhatsApp Business API integration are not connected.
 
 ## Next actions
