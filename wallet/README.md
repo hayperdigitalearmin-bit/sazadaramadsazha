@@ -1,24 +1,39 @@
 # Wallet & Payment Routing Standard
 
-## Requested destination
-The project owner requested this destination for payment-related handoff:
-- https://www.daramadsaza.ing.ng
+## Canonical destination
+The selected address is exactly:
+- https://daramadsaza.ing.ng
 
-## Current safety status
-The official ing.ng API documentation describes wallet addresses attached to an ing.ng identity and a `payment.received` webhook for crypto arriving in its pay-link wallet; the webhook event is marked Pro. This suggests the domain can be used as a wallet identity and may support crypto payment links on an eligible plan, but the public page and this account's plan, wallet networks, amount-specific invoice flow and payment verification have not been verified. Do not treat the domain alone as proof that funds were collected. Before using it as a final checkout destination, confirm the account has the required pay-link feature, supported network/token, unique order reference, confirmation webhook/API and refund process.
+The domain has been added to the Vercel project daramadsazha, but Vercel reports it as unverified. A DNS TXT challenge is still required. Do not enable live redirects until the domain resolves to this application and the invoice page has been verified on that hostname.
+
+## ing.ng capability boundary
+Official ing.ng material says it displays the payment details selected by the account owner and funds move directly to the owner's bank, wallet or payment app; ing.ng does not hold, route or process funds. Its Agent API documents HMAC-SHA256 webhooks, but the listed payment.received event is specifically for crypto arriving in an ing.ng pay-link wallet and is marked Pro. No general card/bank gateway, order-specific checkout API or invoice lookup by order_id has been established for this account.
+
+## Implemented secure invoice lifecycle
+- payment_invoices stores an immutable amount snapshot in minor units, currency, invoice number, expiry, order and customer references.
+- admin-issue-invoice permits only an authenticated admin to issue a final invoice.
+- customer-confirm-invoice permits only the owning customer to confirm the invoice; it does not mark the order paid.
+- admin-verify-payment records a manual reconciliation only after an administrator checks the receiving account/provider independently and supplies a transaction reference plus HTTPS evidence.
+- RLS lets customers read only their own invoices. Client-side writes to invoices are not permitted.
+- Orders progress to paid_pending_review only after the admin verification action.
 
 ## Required payment flow
-1. Calculate the order total on the server from the selected products/services.
-2. Show the final amount, currency, scope and order reference to the customer.
-3. Create a unique payment/invoice reference with the verified payment provider.
-4. Redirect to the provider's hosted checkout URL (or to the owner's destination only if that destination is confirmed to host the actual checkout).
-5. Verify payment server-to-server through a signed webhook or provider verification API. Never trust a browser redirect as proof of payment.
-6. Make order settlement idempotent; prevent duplicate payment attempts and double fulfilment.
-7. Record status, provider transaction ID, amount, currency, timestamps and refund/dispute state.
-8. Keep API secrets in hosting environment variables; never commit secrets or expose them in browser code.
+1. The server calculates the final amount and currency.
+2. An admin issues the invoice from the order dashboard.
+3. The customer opens https://daramadsaza.ing.ng?order_id=<order UUID>; the app rewrites this to its invoice page and loads the invoice from Supabase using the signed-in customer's identity.
+4. The customer confirms the amount and scope.
+5. The payment provider must create/accept a payment for this exact invoice and return a unique provider transaction reference.
+6. Payment is confirmed only by a signed provider webhook or an independently checked provider/bank/chain record. The current manual admin verification path is a controlled fallback, not automated gateway confirmation.
+7. Order fulfilment remains blocked until verification succeeds.
 
-## Merchant eligibility
-The merchant profile previously supplied for this project is individual / country IR, with crypto settlement preferred. Provider eligibility must be checked against the real merchant country, residence, legal status and current terms before integration. Do not bypass sanctions, geographic restrictions, identity checks or provider controls.
+## Current limitations
+- The ing.ng account's payment method details, plan entitlement, supported networks and transaction-level verification are not available to the app yet.
+- The Vercel custom-domain DNS challenge is pending. Until the TXT record is added and verification succeeds, the canonical hostname cannot be considered live on this application.
+- Supabase Auth redirect/site URL configuration must include the final hostname.
+- No live redirect or automatic payment webhook is enabled.
 
-## Repository-wide standard
-Every project repository must keep its own wallet configuration and payment adapter. Never assume that one provider or destination is valid for every project. Non-payment buttons must never use the payment destination.
+## Security
+- Never expose Supabase secret/service-role keys, wallet private keys or provider API keys in browser code or Git.
+- Never accept an amount supplied by the browser as authoritative.
+- Never mark an order paid based on a redirect, query parameter, screenshot or customer assertion.
+- Do not create escrow or hold customer funds; use a licensed provider if escrow/custody is required.
