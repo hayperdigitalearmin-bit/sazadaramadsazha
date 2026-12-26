@@ -1,45 +1,40 @@
 # Daramadsazha — Status Report
 Date: 2026-12-27
 
-## Completed in this work session
-- Confirmed GitHub repository access and updated source files on the main branch.
-- Created/verified active Supabase project `daramadsazha` in `eu-central-1`.
-- Built a 12-table marketplace data model: profiles, service_categories, services, products, orders, order_items, quotes, order_events, payment_attempts, collaborator_applications, coupons, campaign_attribution.
-- Seeded 11 categories, 11 active services and 11 quote-based starter products.
-- Enabled RLS on all 12 public tables.
-- Restricted profile role changes, order status assignment and line-item pricing to trusted admin/server paths.
-- Moved the admin-check helper into a non-exposed `private` schema and revoked direct execution from anonymous users.
-- Supabase security advisor returned no active security findings.
-- Added Supabase browser client and pinned `@supabase/supabase-js` to 2.121.0.
-- Added customer registration/login and order request workflow at `/order`.
-- Added authenticated admin order overview at `/admin`.
-- Added Supabase URL and publishable key to Vercel Production, Preview and Development environments.
-- Updated the storefront to show all 11 service categories.
-- Created two Vercel preview deployments; latest build is READY.
+## Completed
+- Main repository: https://github.com/hayperdigitalearmin-bit/sazadaramadsazha
+- Supabase project: tnpxthlwdqlnpaxufbrd (eu-central-1), with 12 existing marketplace tables and RLS.
+- Added payment_invoices with amount snapshot fields, invoice number, customer/order/quote references, currency, expiry and lifecycle status.
+- Added service-role-only transactional database functions for issuing an invoice, customer confirmation and recording an independently checked payment.
+- Deployed Supabase Edge Functions (JWT required): admin-issue-invoice, customer-confirm-invoice, admin-verify-payment.
+- Added customer invoice page at /pay; root query parameter ?order_id=<uuid> is rewritten to the invoice page.
+- Expanded /admin with final invoice issuance and manual payment reconciliation UI.
+- Added canonical domain daramadsaza.ing.ng to Vercel project daramadsazha; Vercel returned a TXT verification challenge and verified=false.
+- Fixed Storefront CI setup-node step by removing npm cache configuration that failed because no lockfile exists in the repository.
+- Canonical payment destination remains https://daramadsaza.ing.ng; live redirects remain disabled until DNS and provider verification.
 
-## Current links
-- GitHub: https://github.com/hayperdigitalearmin-bit/sazadaramadsazha
-- Vercel project: https://vercel.com/esi3729-1365/daramadsazha
-- Supabase project: https://supabase.com/dashboard/project/tnpxthlwdqlnpaxufbrd
-- Latest preview: https://daramadsazha-4ddotz3tq-esi3729-1365.vercel.app
+## Payment flow now available in the backend
+1. An authenticated admin issues a final invoice using admin-issue-invoice.
+2. The database stores amount_minor, currency, scope snapshot and expiry.
+3. The customer visits https://daramadsaza.ing.ng?order_id=<order UUID>, signs in and reads only their own invoice.
+4. The customer confirms the amount using customer-confirm-invoice.
+5. The order remains awaiting payment. No provider payment is assumed.
+6. After independently verifying a transaction, an admin can record provider reference and HTTPS evidence through admin-verify-payment. This is a manual reconciliation fallback, not an automatic provider webhook.
 
-## Blockers and items not yet enabled
-1. Vercel GitHub App does not currently have access to the repository. The Git-linked project creation returned `repo_no_access`. Current preview is deployed from a source snapshot, not automatically on every GitHub push.
-2. Vercel project has SSO protection enabled for preview deployments. The preview may require a Vercel team login.
-3. No owner account exists yet in the new Supabase Auth project. Owner must register at `/order`; then assign the admin role via a trusted database operation. Never share the password.
-4. Supabase Auth site URL and allowed redirect URLs still need to be set for the final site address.
-5. The canonical payment destination selected by the owner is https://daramadsaza.ing.ng. The official ing.ng documentation describes `*.ing.ng` subdomains, identity/wallet endpoints and signed webhooks; `payment.received` is listed for the Pro pay-link wallet. This does not establish a general card/bank payment gateway or prove that the supplied address can create order-specific payment links. The supplied address is also a subdomain, not an independent root domain. Checkout is deliberately not enabled. See https://www.ing.ng/agents.
-6. Telegram bot token and WhatsApp Business API integration are not connected.
+## Verified external provider boundary
+Official ing.ng documentation says it is a directory/display layer for payment details and does not process or hold funds. Its API documents signed HMAC-SHA256 webhooks; the listed payment.received event is for crypto received by the ing.ng Pay Link wallet and is marked Pro. No generic bank/card processor, order-specific checkout or per-invoice lookup was confirmed for this account. Source: https://ing.ng/agents and https://www.ing.ng/.
 
-## Next actions
-- Grant the Vercel GitHub App access to `hayperdigitalearmin-bit/sazadaramadsazha` and connect the repository in Vercel Project Settings > Git.
-- Open the preview while signed in to the Vercel team and review the homepage, `/order` and `/admin`.
-- Create the owner's account through `/order`, then set that account's role to `admin` securely.
-- Configure Auth redirect URLs, then implement quote approval, order status management, collaborator review and file delivery.
-- Verify Bamin's official payment flow before any payment button is enabled.
+## Remaining blockers
+1. Add the Vercel TXT verification record in the ing.ng DNS panel, then verify the domain. Vercel challenge currently reports host _vercel.ing.ng and value vc-domain-verify=daramadsaza.ing.ng,b3c9aacf82de76492b5a. Confirm the exact host/value in the Vercel domain panel before saving.
+2. Ensure the domain points to the Vercel app after verification; do not overwrite existing DNS records or redirect settings blindly.
+3. Configure Supabase Auth Site URL and allowed redirect URLs for https://daramadsaza.ing.ng.
+4. Connect an actual payment provider that supports unique invoice references and signed webhook/API verification. ing.ng alone does not provide this for generic bank/card transfers.
+5. Create the owner's account and assign admin role through trusted DB operation. Do not share passwords or secret keys in chat.
+6. Vercel GitHub App access is still unresolved; automatic Git deployments need repository access.
 
-## Guardrails
-- Free-first until revenue; no paid services or domain purchases without explicit approval.
-- No payment is marked successful from a redirect or screenshot.
-- No secret/service-role keys are exposed to client code or committed to Git.
-- Existing Vercel SSO protection is unchanged.
+## Safety
+- Live payment redirect is disabled.
+- Customer confirmation does not mark an order paid.
+- Browser redirect, query parameter or screenshot never marks payment successful.
+- No service-role key, provider API key or wallet private key is committed or exposed.
+- No paid upgrade, purchase or domain purchase was made.
