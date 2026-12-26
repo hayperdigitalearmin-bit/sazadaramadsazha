@@ -1,54 +1,40 @@
 # Daramadsazha — Execution Plan
 Updated: 2026-12-27
 
-## Verified implementation status
-- GitHub repository: `hayperdigitalearmin-bit/sazadaramadsazha`, default branch `main`; GitHub connector has admin/push access. Source updates are committed, but Vercel's Git app cannot access the repository yet.
-- Vercel project `daramadsazha` exists. Its existing project record has no linked Git repository (`repo: null`).
-- Vercel's Git integration rejected linking this repository with `repo_no_access`; do not retry until the repository is granted to the Vercel GitHub App/installation.
-- Two preview deployments have passed the Vercel build: latest `dpl_DvnduUq88ZhvVavHSYCmVYqmZ22B` (READY), containing the expanded 11-category homepage, customer order flow and admin route. Preview URL: `https://daramadsazha-4ddotz3tq-esi3729-1365.vercel.app`.
-- Supabase project `daramadsazha` is active in `eu-central-1`: `tnpxthlwdqlnpaxufbrd`.
-- Vercel environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` were added for production, preview and development. No service-role key is present in client configuration.
-- Database contains 11 service categories, 11 active services and 11 quote-based starter products, plus order_items.
-- RLS is enabled on all 12 public application tables. Security advisor currently returns no security findings.
-- Permission checks confirm customers cannot update profile roles, set order status on insert, or set line-item prices.
-
-## Product scope
-Bilingual Persian/English marketplace with a space/galaxy visual identity. Services: websites, apps, Telegram bots and mini apps, games, music, music videos, video production, design, marketing, consulting and payment integration consulting.
-
 ## Implemented
-1. Supabase schema for profiles, categories, services, products, orders, order items, quotes, order events, payment attempts, collaborator applications, coupons and campaign attribution.
-2. RLS policies and restricted column privileges; admin authorization helper moved into a non-exposed `private` schema.
-3. Initial service catalog and quote-based products.
-4. Customer sign-up/sign-in and order request page at `/order`.
-5. Admin sign-in and protected order overview at `/admin`.
-6. Supabase browser client and Vercel public environment variables.
-7. GitHub execution plan and project source updates.
+- Bilingual Next.js marketplace and Supabase project with 12 public tables, RLS, services and quote-based products.
+- Customer order submission at /order; admin order panel at /admin.
+- Secure invoice database table payment_invoices with amount in minor units, currency, invoice number, customer/order/quote references, expiry and immutable snapshot.
+- Service-role-only transactional SQL routines for invoice issue, customer confirmation and verified-payment recording.
+- Supabase Edge Functions with JWT enforcement: admin-issue-invoice, customer-confirm-invoice, admin-verify-payment.
+- Customer invoice screen at /pay; /?order_id=<uuid> rewrites to the invoice screen.
+- Admin UI can issue final invoices and record manual payment reconciliation after independently checking the receiving account/provider.
+- Vercel custom domain daramadsaza.ing.ng added to project; verification is pending.
+- Storefront CI setup-node failure fixed by removing npm cache lookup while repository has no package lockfile.
 
-## Remaining delivery sequence
-1. Verify preview deployment build and inspect rendered pages.
-2. Connect Vercel's GitHub App to this repository so future pushes deploy automatically. Current blocker: Vercel Git integration lacks repo access.
-3. Have the owner create their first account through `/order`; then assign the admin role through a trusted database operation. Do not ask for or store the user's password.
-4. Configure Supabase Auth site URL and allowed redirect URLs after the final domain is selected.
-5. Add admin workflows for quotes, status changes, collaborator review, product management and delivery files.
-6. Verify Bamin payment-link/API/webhook capabilities before enabling checkout. A redirect or screenshot is not proof of payment; use provider verification or documented manual reconciliation.
-7. Add Telegram notifications, email updates, marketing analytics and automation after relevant account connections.
+## Payment lifecycle
+1. Admin issues a final quote/invoice.
+2. Server stores immutable amount/currency/scope and expiry.
+3. Customer opens the canonical domain with order_id and sees the invoice loaded from Supabase under their own authenticated identity.
+4. Customer explicitly confirms the invoice.
+5. Payment attempt is created, but the order remains awaiting_payment.
+6. Payment can be marked paid only by an authenticated admin after checking provider/bank/chain records and recording a provider reference plus HTTPS evidence. An automatic signed webhook/API verifier is still required for unattended settlement.
 
-## Payment and domain constraints
-- Free-first until revenue; do not introduce recurring paid services without explicit approval.
-- Do not buy a domain or change DNS without explicit approval.
-- Intended receiving address: `https://www.daramadsaza.ing.ng`. Official ing.ng docs describe `*.ing.ng` identities/wallets and signed webhooks; `payment.received` is available for the Pro pay-link wallet. This is not verified as a general card/bank gateway or order-specific checkout. The address is a subdomain, not an independent root domain. See https://www.ing.ng/agents.
-- No payment is marked successful without provider-side verification or manual reconciliation.
-- Never store card details or payment credentials in the app.
+## Current payment boundary
+Official ing.ng information says it displays payment details and funds move directly to the owner's bank/wallet/payment app; it is not itself a payment processor or custodian. The public Agent API documents HMAC-SHA256 webhooks, with payment.received specifically for crypto landing in an ing.ng Pay Link wallet on Pro. No generic bank/card checkout or invoice lookup by order_id has been verified for this account. Do not represent the current integration as automatic payment processing.
 
-## Security requirements
-- Never expose Supabase secret/service-role keys in browser code or Git.
-- Do not allow users to change their own role or set paid order statuses/prices.
-- Admin privileges are assigned only through trusted server/database operations.
-- Keep production deployment protection unchanged until its effect is reviewed.
+## Remaining
+1. Add the Vercel TXT verification challenge in ing.ng DNS, then verify the custom domain.
+2. Confirm domain routing to Vercel and set Supabase Auth Site URL + allowed redirect URLs.
+3. Select and connect an eligible payment provider with order-specific invoice creation and signed payment confirmation. Do not use any provider that does not support the merchant's real jurisdiction and legal status.
+4. If using crypto, configure the chosen network/token and receiving address securely in provider settings; never put private keys in the application or chat.
+5. Create the owner's account and assign admin role via a trusted database operation.
+6. Restore GitHub-to-Vercel auto-deploy after granting the Vercel GitHub App repository access.
+7. Run an end-to-end non-production payment test, including wrong amount, wrong currency, duplicate webhook, expired invoice, replay and refund cases.
 
-## Definition of done
-- Build passes and preview pages are manually verified.
-- GitHub push-to-deploy is connected.
-- Auth, RLS and role boundaries are tested.
-- Order creation, quote approval, verified payment and delivery work end-to-end in a non-production test.
-- Customer-facing domain and payment routing are activated only after provider verification and required domain approvals.
+## Guardrails
+- Free-first until revenue; no paid services or upgrades without explicit approval.
+- Never expose Supabase secret/service-role keys or provider credentials to browser code or Git.
+- Never trust client-supplied amounts or mark an order paid from a redirect, URL parameter, screenshot or customer assertion.
+- No escrow/custody is implemented; use an authorized provider if that is required.
+- Do not enable live payment redirects until the destination domain, invoice resolution and provider-side payment verification are all proven.
