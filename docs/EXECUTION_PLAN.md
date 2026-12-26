@@ -39,3 +39,12 @@ Official ing.ng information says it displays payment details and funds move dire
 - Never trust client-supplied amounts or mark an order paid from a redirect, URL parameter, screenshot or customer assertion.
 - No escrow/custody is implemented; use an authorized provider if that is required.
 - Do not enable live payment redirects until the destination domain, invoice resolution and provider-side payment verification are all proven.
+
+
+## Latest findings and dependency handoff — 2026-12-27
+1. Vercel ownership challenge is at parent-zone TXT `_vercel.ing.ng`; the current connected Cloudflare account cannot access the `ing.ng` zone. Vercel DNS also reports current A answers as misconfigured. Ask ing.ng support to add the exact TXT challenge or provide a supported delegated verification path.
+2. ing.ng's $9 one-time custom-DNS unlock per name does not by itself prove access to the parent zone. Do not purchase without explicit cost approval.
+3. The current public ing.ng page displays payment methods but ing.ng is not a payment processor. Its documented payment.received webhook is limited to crypto received via Pay Link on Pro.
+4. Do not use NOWPayments for the IR merchant profile (Iran is excluded by its terms). Do not use CoinGate without written confirmation of eligibility under its sanctions policy.
+5. BTCPay Server is the preferred technical candidate for self-hosted non-custodial crypto invoices, but production needs always-on Linux hosting and secure API/webhook configuration. No paid server is authorized or provisioned.
+6. The owner must complete the ing.ng browser sign-in setup and save the session before account-specific payment methods, plan entitlement, and redirect settings can be inspected.
