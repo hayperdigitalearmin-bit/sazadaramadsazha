@@ -1,21 +1,33 @@
-export default function AdminLoginPage() {
-  return (
-    <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:"32px 20px",background:"radial-gradient(circle at 50% 10%, #27356d 0, #10152d 42%, #080b18 100%)",color:"#f7f8ff",fontFamily:"Arial, sans-serif"}}>
-      <section style={{width:"100%",maxWidth:480,border:"1px solid rgba(255,255,255,.14)",borderRadius:24,padding:32,background:"rgba(14,19,43,.86)",boxShadow:"0 24px 80px rgba(0,0,0,.35)"}}>
-        <a href="/" style={{color:"#aebcff",textDecoration:"none",fontSize:13}}>← بازگشت به Daramadsazha</a>
-        <div style={{fontSize:12,letterSpacing:3,color:"#aebcff",marginTop:36}}>DARAMADSAZHA / CONTROL CENTER</div>
-        <h1 style={{fontSize:30,margin:"12px 0"}}>ورود مدیر پروژه</h1>
-        <p style={{color:"#c4cbe0",lineHeight:1.9}}>این مسیر برای ورود امن مدیر و مدیریت سفارش‌ها، تبلیغات، همکاران و پرداخت‌ها در نظر گرفته شده است.</p>
-        <div style={{marginTop:24,padding:18,borderRadius:16,background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)"}}>
-          <strong>ورود با حساب Google</strong>
-          <p style={{fontSize:13,color:"#c4cbe0",lineHeight:1.8}}>صفحه ورود آماده شده، اما ورود واقعی هنوز فعال نیست؛ ابتدا باید پروژه احراز هویت Supabase و تنظیمات OAuth گوگل به این وب‌سایت متصل شوند.</p>
-          <button disabled style={{width:"100%",padding:14,border:0,borderRadius:12,background:"#59617c",color:"#dce1f3",fontWeight:700,cursor:"not-allowed"}}>ورود با Google — در انتظار پیکربندی</button>
-        </div>
-        <div style={{marginTop:18,fontSize:12,color:"#aeb6ce",lineHeight:1.9}}>
-          برای امنیت حساب مدیر، تا زمان تکمیل OAuth هیچ ورود آزمایشی یا دکمه نمایشی به‌عنوان ورود واقعی پذیرفته نمی‌شود. ورود مستقیم با حساب ChatGPT نیز در حال حاضر یک روش عمومی OAuth برای وب‌سایت‌ها نیست.
-        </div>
-        <div style={{marginTop:28,paddingTop:18,borderTop:"1px solid rgba(255,255,255,.1)",fontSize:11,color:"#8e98b5"}}>NOVA Project OS · Admin access</div>
-      </section>
-    </main>
-  );
+"use client";
+
+import { FormEvent,useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+
+type Order={id:string;status:string;currency:string;total:number|null;customer_id:string;created_at:string};
+export default function AdminPage(){
+ const [email,setEmail]=useState(""),[password,setPassword]=useState("");
+ const [orders,setOrders]=useState<Order[]>([]),[busy,setBusy]=useState(false),[allowed,setAllowed]=useState(false),[error,setError]=useState("");
+ async function signIn(e:FormEvent){
+  e.preventDefault();if(!supabase)return;setBusy(true);setError("");
+  const {data,error:authError}=await supabase.auth.signInWithPassword({email,password});
+  if(authError||!data.user){setBusy(false);setError(authError?.message||"ورود انجام نشد.");return;}
+  const {data:profile,error:profileError}=await supabase.from("profiles").select("role").eq("id",data.user.id).single();
+  if(profileError||profile?.role!=="admin"){await supabase.auth.signOut();setBusy(false);setError("این حساب هنوز نقش مدیر ندارد. پس از ثبت‌نام مالک، نقش مدیر باید از مسیر امن پایگاه داده اختصاص داده شود.");return;}
+  const {data:rows,error:ordersError}=await supabase.from("orders").select("id,status,currency,total,customer_id,created_at").order("created_at",{ascending:false}).limit(100);
+  setBusy(false);if(ordersError){setError(ordersError.message);return;}setOrders(rows||[]);setAllowed(true);
+ }
+ return <main className="site fa" dir="rtl"><div className="space-glow glow-one"/><div className="form-page"><div className="form-shell">
+  <div className="form-top"><Link className="brand" href="/"><span className="brand-mark">D</span><span>daramadsazha<span className="brand-dot">.</span></span></Link><Link className="text-link" href="/">بازگشت به فروشگاه ↗</Link></div>
+  <section className="form-panel"><div className="eyebrow">DARAMADSAZHA / CONTROL CENTER</div><h1>پنل مدیریت پروژه</h1>
+   {!allowed?<><p>برای مشاهده سفارش‌ها با حساب مدیر وارد شو.</p><form onSubmit={signIn}><div className="form-grid">
+    <div className="form-field full"><label>ایمیل مدیر</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username"/></div>
+    <div className="form-field full"><label>رمز عبور</label><input type="password" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/></div>
+   </div><button className="form-submit" disabled={busy}>{busy?"در حال ورود...":"ورود امن مدیر"}</button></form></>:<>
+    <p>آخرین ۱۰۰ سفارش ثبت‌شده</p><div className="order-list">{orders.map(o=><div className="order-row" key={o.id}><div><strong>{o.id.slice(0,8)}…</strong><br/><span>{new Date(o.created_at).toLocaleString("fa-IR")}</span></div><div><strong>{o.status}</strong><br/><span>{o.total??"در انتظار قیمت"} {o.currency}</span></div></div>)}</div>
+   </>}
+   {error&&<div className="form-error">{error}</div>}
+   <p style={{fontSize:11,marginTop:22}}>نقش مدیر از اطلاعات قابل ویرایش کاربر دریافت نمی‌شود و فقط از مسیر امن مدیریتی پایگاه داده تعیین می‌شود.</p>
+  </section>
+ </div></div></main>;
 }
