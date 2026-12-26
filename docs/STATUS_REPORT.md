@@ -39,3 +39,13 @@ Official ing.ng documentation says it is a directory/display layer for payment d
 - Browser redirect, query parameter or screenshot never marks payment successful.
 - No service-role key, provider API key or wallet private key is committed or exposed.
 - No paid upgrade, purchase or domain purchase was made.
+
+
+## Fresh blocker verification — 2026-12-27
+- Vercel API confirms `daramadsaza.ing.ng` is unverified. Project-specific ownership challenge: TXT host `_vercel.ing.ng`, value `vc-domain-verify=daramadsaza.ing.ng,b3c9aacf82de76492b5a`.
+- Vercel DNS diagnostic: external nameservers `lars.ns.cloudflare.com` and `coco.ns.cloudflare.com`; existing A answers are Cloudflare IPs; recommended Vercel A/CNAME values differ; `misconfigured=true`. Connected Cloudflare account cannot read the `ing.ng` zone.
+- ing.ng official developer docs list Custom DNS unlock at $9 one-time per name. That enables records for the user's name but does not grant parent-zone control over `_vercel.ing.ng`; ask ing.ng support to add the TXT challenge or document a supported delegated verification method. No purchase made.
+- Public ing.ng landing page is accessible and currently displays the account's pay card. ing.ng itself only displays payment details and does not process or hold funds; its documented payment webhook is for crypto arriving in a Pay Link wallet on Pro.
+- NOWPayments terms exclude Iran. CoinGate terms and support documentation enforce sanctions restrictions; do not integrate either for the current IR merchant profile absent written eligibility confirmation.
+- BTCPay Server is the viable technical candidate for non-custodial crypto invoices, with Greenfield API and signed webhooks. Production requires always-on self-hosted infrastructure; official sizing starts around 2–4 GB RAM and 50–80 GB SSD depending on setup. No paid infrastructure purchased.
+- TinyFish setup session for the ing.ng account was opened. Owner must sign in and click Save profile before account-specific configuration can be inspected or changed.
