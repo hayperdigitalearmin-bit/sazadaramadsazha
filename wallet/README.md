@@ -5,7 +5,7 @@ The project owner requested this destination for payment-related handoff:
 - https://www.daramadsaza.ing.ng
 
 ## Current safety status
-This URL is recorded as the requested destination, but it has not been verified as a live payment checkout endpoint or payment processor. Do not treat a general information/payment-instructions page as proof that funds were collected. Do not route a customer's final payment button to it until its checkout flow, supported currencies, merchant eligibility, order reference, payment confirmation and refund path are verified.
+The official ing.ng API documentation describes wallet addresses attached to an ing.ng identity and a `payment.received` webhook for crypto arriving in its pay-link wallet; the webhook event is marked Pro. This suggests the domain can be used as a wallet identity and may support crypto payment links on an eligible plan, but the public page and this account's plan, wallet networks, amount-specific invoice flow and payment verification have not been verified. Do not treat the domain alone as proof that funds were collected. Before using it as a final checkout destination, confirm the account has the required pay-link feature, supported network/token, unique order reference, confirmation webhook/API and refund process.
 
 ## Required payment flow
 1. Calculate the order total on the server from the selected products/services.
