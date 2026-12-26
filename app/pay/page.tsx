@@ -62,6 +62,11 @@ export default function PayPage() {
     setConfirming(false);
     if (invokeError) { setError(invokeError.message); return; }
     if (data?.error) { setError(data.error); return; }
+    if (data?.invoice?.status === "expired") {
+      setInvoice({ ...invoice, status: "expired" });
+      setMessage("این فاکتور منقضی شده است؛ از مدیر درخواست فاکتور تازه کن.");
+      return;
+    }
     setInvoice({ ...invoice, status: "confirmed" });
     setMessage("مبلغ و شرایط فاکتور ثبت شد. هنوز روش پرداخت خودکار به این فاکتور متصل نشده است؛ پرداخت را تا اعلام روش رسمی انجام نده.");
   }
