@@ -1,0 +1,8 @@
+.collaboration-workbench{display:grid;gap:16px;margin-top:16px}
+.form-intro{margin:-6px 0 16px;color:#9da5bc;font-size:10px;line-height:1.9}
+.application-form textarea{width:100%;min-height:82px;resize:vertical;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(255,255,255,.045);color:#f4f4fb;padding:12px;font:12px 'Vazirmatn','DM Sans',sans-serif;line-height:1.8;outline:none}
+.application-form textarea:focus{border-color:#9076f4;box-shadow:0 0 0 3px rgba(144,118,244,.12)}
+.application-form textarea::placeholder{color:#747e99}
+.field-wide{grid-column:1/-1}
+.agreement-form{border-color:rgba(139,108,255,.22);background:linear-gradient(145deg,rgba(20,22,48,.82),rgba(8,13,29,.76))}
+@media(max-width:520px){.field-wide{grid-column:auto}.collaboration-workbench{gap:12px}}
