@@ -7,6 +7,7 @@ const faServices = [
   { icon: "⌘", title: "ساخت اپلیکیشن و ربات", desc: "اپلیکیشن، ربات تلگرام و مینی‌اپ برای ساده‌تر کردن کارها.", tag: "وب و نرم‌افزار" },
   { icon: "♫", title: "تولید موسیقی و آهنگ", desc: "ساخت آهنگ سفارشی، تنظیم، هویت صوتی و پروژه‌های موسیقی.", tag: "صوت و موسیقی" },
   { icon: "▶", title: "ساخت موزیک‌ویدئو و ویدئو", desc: "ویدئوهای تبلیغاتی، موزیک‌ویدئو و محتوای تصویری خلاقانه.", tag: "ویدئو و محتوا" },
+  { icon: "▣", title: "ویدئوهای کوتاه تبلیغاتی", desc: "سناریو، تدوین و نسخه‌های عمودی برای Reels، Shorts و TikTok؛ با محتوای موجود یا تولید تازه.", tag: "ویدئو و محتوا" },
   { icon: "◈", title: "طراحی بازی و تجربه تعاملی", desc: "ایده‌پردازی و تولید بازی‌ها و تجربه‌های دیجیتال.", tag: "تجربه دیجیتال" },
   { icon: "◎", title: "مشاوره و راه‌اندازی دیجیتال", desc: "بررسی ایده، انتخاب فناوری و طراحی مسیر اجرای پروژه.", tag: "مشاوره" }
 ];
@@ -16,6 +17,7 @@ const enServices = [
   { icon: "⌘", title: "Apps, Bots & Mini Apps", desc: "Mobile apps, Telegram bots and mini apps for your workflow.", tag: "Web & Software" },
   { icon: "♫", title: "Music & Song Production", desc: "Custom songs, arrangements, sound identity and music projects.", tag: "Audio & Music" },
   { icon: "▶", title: "Music Videos & Video Production", desc: "Promotional videos, music videos and creative visual content.", tag: "Video & Content" },
+  { icon: "▣", title: "Short-form Video Ads", desc: "Concept, editing and vertical versions for Reels, Shorts and TikTok, using existing or newly created footage.", tag: "Video & Content" },
   { icon: "◈", title: "Games & Interactive Experiences", desc: "Concept development and production of digital experiences.", tag: "Digital Experiences" },
   { icon: "◎", title: "Digital Consulting", desc: "Idea validation, technology selection and project roadmaps.", tag: "Consulting" }
 ];
@@ -50,7 +52,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>06+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
+      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>07+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
 
       <section className="services-section wrap" id="services">
         <div className="section-heading"><div><div className="eyebrow">{isFa ? "چه کاری انجام می‌دهیم؟" : "WHAT WE DO"}</div><h2>{isFa ? "خدماتی برای ساختن ایده‌های بزرگ" : "Services built around big ideas"}</h2></div><p>{isFa ? "خدمت موردنظرت را انتخاب کن؛ جزئیات و مسیر اجرا در مرحله ثبت سفارش مشخص می‌شود." : "Choose a service. We’ll shape the scope and delivery plan together."}</p></div>
