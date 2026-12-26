@@ -9,8 +9,9 @@ Date: 2026-12-27
 - Deployed Supabase Edge Functions (JWT required): admin-issue-invoice, customer-confirm-invoice, admin-verify-payment.
 - Added customer invoice page at /pay; root query parameter ?order_id=<uuid> is rewritten to the invoice page.
 - Expanded /admin with final invoice issuance and manual payment reconciliation UI.
-- Added canonical domain daramadsaza.ing.ng to Vercel project daramadsazha; Vercel returned a TXT verification challenge and verified=false.
-- Fixed Storefront CI setup-node step by removing npm cache configuration that failed because no lockfile exists in the repository.
+- Added canonical domain daramadsaza.ing.ng to Vercel project daramadsazha; Vercel returned a TXT verification challenge and verified=false. The required host is _vercel.ing.ng, which is outside the user's subdomain zone unless ing.ng support provides a parent-level record.
+- Fixed Storefront CI setup-node step by removing npm cache configuration that failed because no lockfile exists in the repository. GitHub CI and payment-standard validation both pass after these changes.
+- Created a fresh Vercel preview from GitHub commit b21565ed8f30cf5061711772d7e2f2d4ebd398ec; deployment READY at https://daramadsazha-oxbkwlmlb-esi3729-1365.vercel.app. Preview is still subject to the project's Vercel SSO protection.
 - Canonical payment destination remains https://daramadsaza.ing.ng; live redirects remain disabled until DNS and provider verification.
 
 ## Payment flow now available in the backend
