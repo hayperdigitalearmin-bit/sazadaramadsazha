@@ -10,6 +10,8 @@ This repository is the first implementation reference for the Daramadsazha proje
 ## Daily revenue discovery
 For each verified active project, research demand, competitors and customer questions. Select one non-duplicate revenue category or subcategory per day. Produce evidence, target buyer, offer, pricing hypothesis, landing-page copy, FAQ and SEO metadata. Add low-risk catalog/content changes only after inspecting the current source. Production deploys, price changes, payment logic, authentication, database schema and legal claims require a separate review.
 
+See [Daily Revenue Opportunity Engine](DAILY-REVENUE-ENGINE.md) for the category playbooks, opportunity-record contract, payment boundary, and current automation prerequisites.
+
 ## Advertising workflow
 Prepare two distinct organic campaigns per day, one morning and one evening. Adapt copy and creative to each platform. Use existing brand assets and free quotas first. Never fabricate reviews, results, scarcity, discounts or capabilities. Prevent duplicate posts and respect platform rate limits. Publish only through a connected account when the connector explicitly permits the action; otherwise leave a ready-to-approve draft. Never buy ads, boost posts or incur charges without explicit approval.
 

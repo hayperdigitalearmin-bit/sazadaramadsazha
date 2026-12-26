@@ -199,6 +199,32 @@ const copy = {
     portfolio: "پیوند نمونه‌کار (اختیاری)",
     downloadApplication: "دریافت پیش‌نویس درخواست",
     applicationLocal: "درخواست فقط به‌صورت فایل روی دستگاه شما ساخته می‌شود؛ هنوز سامانه دریافت و امضای قرارداد متصل نیست.",
+    outreachTitle: "پیش‌نویس دعوت همکاری شخصی‌سازی‌شده",
+    outreachIntro: "نام فرد یا سازمان، دلیل تناسب و منفعت دوطرفه را وارد کن تا متن دعوت متناسب ساخته شود؛ این متن ارسال نمی‌شود.",
+    recipient: "نام فرد یا سازمان",
+    collaborationType: "نوع همکاری",
+    designRole: "طراحی و توسعه",
+    contentRole: "تولید محتوا",
+    marketingRole: "بازاریابی و معرفی",
+    partnershipRole: "مشارکت راهبردی",
+    fitReason: "چرا این همکاری برای او مناسب است؟",
+    mutualBenefit: "منفعت پیشنهادی برای هر دو طرف",
+    nextStep: "گام بعدی پیشنهادی",
+    nextStepPlaceholder: "مثلاً یک گفت‌وگوی ۲۰ دقیقه‌ای برای بررسی تناسب",
+    downloadOutreach: "دریافت متن دعوت",
+    contractTitle: "ساخت پیش‌نویس توافق همکاری",
+    contractIntro: "فقط پیش‌نویس غیرالزام‌آور ساخته می‌شود. مبلغ، سهم، حقوق مالکیت و قانون حاکم باید توسط طرفین بررسی و توافق شوند.",
+    projectName: "نام پروژه",
+    collaboratorName: "نام طرف همکار",
+    scope: "محدوده و مسئولیت‌ها",
+    deliverables: "خروجی‌ها و معیار پذیرش",
+    milestones: "مراحل و زمان‌بندی",
+    compensation: "حق‌الزحمه یا مدل سهم",
+    ipTerms: "مالکیت فکری و مجوز استفاده",
+    duration: "مدت و شرایط خاتمه",
+    jurisdiction: "قانون حاکم / حوزه قضایی",
+    draftAgreement: "دریافت پیش‌نویس توافق",
+    agreementLocal: "فایل فقط روی دستگاه ساخته می‌شود؛ ارسال، امضای دیجیتال، پذیرش خودکار و ایجاد تعهد مالی متصل نیست.",
     about: "درباره ما",
     aboutTitle: "یک خانه برای خدمات دیجیتال",
     aboutText: "Daramadsazha ایده‌ها را به متخصصان خلاق و فنی پیوند می‌دهد؛ با تمرکز بر محدوده روشن، ارتباط شفاف و همکاری قابل پیگیری.",
@@ -260,6 +286,32 @@ const copy = {
     portfolio: "Portfolio link (optional)",
     downloadApplication: "Download application draft",
     applicationLocal: "The application is only generated as a local file; secure intake and e-signing are not connected yet.",
+    outreachTitle: "Personalized collaboration invitation",
+    outreachIntro: "Add the person or organization, why the fit is relevant and the mutual value. This creates a draft only; nothing is sent.",
+    recipient: "Person or organization",
+    collaborationType: "Collaboration type",
+    designRole: "Design & development",
+    contentRole: "Creative production",
+    marketingRole: "Marketing & referrals",
+    partnershipRole: "Strategic partnership",
+    fitReason: "Why is this relevant to them?",
+    mutualBenefit: "Proposed mutual value",
+    nextStep: "Suggested next step",
+    nextStepPlaceholder: "For example: a 20-minute fit discussion",
+    downloadOutreach: "Download invitation draft",
+    contractTitle: "Prepare a collaboration agreement draft",
+    contractIntro: "This creates a non-binding draft only. Both parties must review and agree on fees, revenue share, IP rights and governing law.",
+    projectName: "Project name",
+    collaboratorName: "Collaborating party",
+    scope: "Scope and responsibilities",
+    deliverables: "Deliverables and acceptance criteria",
+    milestones: "Milestones and timing",
+    compensation: "Fee or revenue-share model",
+    ipTerms: "Intellectual property and usage rights",
+    duration: "Term and termination",
+    jurisdiction: "Governing law / jurisdiction",
+    draftAgreement: "Download agreement draft",
+    agreementLocal: "The file is created on this device only; sending, e-signature, automatic acceptance and financial commitments are not connected.",
     about: "ABOUT US",
     aboutTitle: "One home for digital services",
     aboutText: "Daramadsazha connects ideas with creative and technical talent through clear scopes, transparent communication and accountable collaboration.",
@@ -285,6 +337,8 @@ export default function Home() {
   const [goal, setGoal] = useState("");
   const [timeline, setTimeline] = useState("");
   const [application, setApplication] = useState({ name: "", role: "designer", contact: "", portfolio: "" });
+  const [outreach, setOutreach] = useState({ recipient: "", role: "designer", fitReason: "", mutualBenefit: "", nextStep: "" });
+  const [agreement, setAgreement] = useState({ projectName: "", collaborator: "", scope: "", deliverables: "", milestones: "", compensation: "", ipTerms: "", duration: "", jurisdiction: "" });
   const isFa = lang === "fa";
   const text = copy[lang];
   const selectedPlan = useMemo(
@@ -314,17 +368,76 @@ export default function Home() {
   function downloadApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!application.name.trim() || !application.contact.trim()) return;
-    const role = application.role === "marketer" ? text.marketer : text.designer;
+    const roleNames: Record<string, string> = {
+      designer: text.designRole,
+      developer: text.designRole,
+      producer: text.contentRole,
+      marketer: text.marketingRole,
+      partner: text.partnershipRole
+    };
     const content = [
       "Daramadsazha — Collaboration application draft",
       `Name: ${application.name.trim()}`,
-      `Area: ${role}`,
+      `Area: ${roleNames[application.role] ?? text.designRole}`,
       `Contact: ${application.contact.trim()}`,
       `Portfolio: ${application.portfolio.trim() || "Not provided"}`,
       "",
       "This file has not been submitted. No contract, access or payment terms are agreed."
     ].join("\n");
     saveTextFile("daramadsazha-collaboration-application.txt", content);
+  }
+
+  function downloadOutreachDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!outreach.recipient.trim() || !outreach.fitReason.trim() || !outreach.mutualBenefit.trim()) return;
+    const roles: Record<string, string> = {
+      designer: text.designRole,
+      producer: text.contentRole,
+      marketer: text.marketingRole,
+      partner: text.partnershipRole
+    };
+    const content = [
+      `Subject: ${isFa ? "پیشنهاد گفت‌وگو برای همکاری" : "A conversation about collaboration"}`,
+      "",
+      isFa ? `سلام ${outreach.recipient.trim()}،` : `Hello ${outreach.recipient.trim()},`,
+      "",
+      isFa
+        ? `برای بررسی همکاری در حوزهٔ ${roles[outreach.role] ?? text.designRole} پیام می‌دهم. دلیل تناسب: ${outreach.fitReason.trim()}`
+        : `I am reaching out to explore a ${roles[outreach.role] ?? text.designRole} collaboration. Why it may fit: ${outreach.fitReason.trim()}`,
+      "",
+      `${isFa ? "ارزش پیشنهادی دوطرفه" : "Potential mutual value"}: ${outreach.mutualBenefit.trim()}`,
+      `${isFa ? "گام بعدی پیشنهادی" : "Suggested next step"}: ${outreach.nextStep.trim() || (isFa ? "گفت‌وگو برای بررسی تناسب و شرایط" : "A conversation to discuss fit and terms")}`,
+      "",
+      isFa
+        ? "این فقط پیش‌نویس دعوت است؛ هیچ پیشنهاد مالی یا تعهد الزام‌آوری ایجاد نمی‌کند."
+        : "This is an invitation draft only; it makes no financial offer or binding commitment."
+    ].join("\n");
+    saveTextFile("daramadsazha-collaboration-invitation.txt", content);
+  }
+
+  function downloadAgreementDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!agreement.projectName.trim() || !agreement.collaborator.trim() || !agreement.scope.trim() || !agreement.compensation.trim() || !agreement.jurisdiction.trim()) return;
+    const terms = [
+      ["Project", agreement.projectName],
+      ["Parties", `Daramadsazha and ${agreement.collaborator}`],
+      ["Scope and responsibilities", agreement.scope],
+      ["Deliverables and acceptance criteria", agreement.deliverables],
+      ["Milestones and timing", agreement.milestones],
+      ["Fee or revenue-share model", agreement.compensation],
+      ["Intellectual property and usage rights", agreement.ipTerms],
+      ["Term and termination", agreement.duration],
+      ["Governing law / jurisdiction", agreement.jurisdiction],
+      ["Confidentiality, data handling, subcontracting, dispute process", "[To be agreed by both parties]"]
+    ];
+    const content = [
+      "Daramadsazha — NON-BINDING COLLABORATION DRAFT",
+      "",
+      ...terms.flatMap(([label, value]) => [`${label}: ${value.trim() || "[To be agreed by both parties]"}`, ""]),
+      "This is a discussion draft only, not legal advice and not a signed agreement.",
+      "No party accepts or signs through this file. Both parties must review all terms and complete a lawful signature process before work, access, payment, revenue share, or IP transfer begins."
+    ].join("\n");
+    saveTextFile("daramadsazha-non-binding-agreement-draft.txt", content);
   }
 
   return (
@@ -473,12 +586,42 @@ export default function Home() {
           <h3>{text.talentFormTitle}</h3>
           <div className="application-fields">
             <label>{text.personName}<input value={application.name} onChange={(event) => setApplication({ ...application, name: event.target.value })} required maxLength={120} /></label>
-            <label>{text.role}<select value={application.role} onChange={(event) => setApplication({ ...application, role: event.target.value })}><option value="designer">{text.designer}</option><option value="marketer">{text.marketer}</option></select></label>
+            <label>{text.role}<select value={application.role} onChange={(event) => setApplication({ ...application, role: event.target.value })}><option value="designer">{text.designRole}</option><option value="developer">{isFa ? "توسعه‌دهنده" : "Developer"}</option><option value="producer">{text.contentRole}</option><option value="marketer">{text.marketingRole}</option><option value="partner">{text.partnershipRole}</option></select></label>
             <label>{text.contact}<input value={application.contact} onChange={(event) => setApplication({ ...application, contact: event.target.value })} required maxLength={180} /></label>
             <label>{text.portfolio}<input value={application.portfolio} onChange={(event) => setApplication({ ...application, portfolio: event.target.value })} maxLength={240} /></label>
           </div>
           <div className="application-actions"><button className="primary-btn" type="submit">{text.downloadApplication} <span>↗</span></button><p className="privacy-note">{text.applicationLocal}</p></div>
         </form>
+        <div className="collaboration-workbench">
+          <form className="application-form" onSubmit={downloadOutreachDraft}>
+            <h3>{text.outreachTitle}</h3>
+            <p className="form-intro">{text.outreachIntro}</p>
+            <div className="application-fields">
+              <label>{text.recipient}<input value={outreach.recipient} onChange={(event) => setOutreach({ ...outreach, recipient: event.target.value })} required maxLength={160} /></label>
+              <label>{text.collaborationType}<select value={outreach.role} onChange={(event) => setOutreach({ ...outreach, role: event.target.value })}><option value="designer">{text.designRole}</option><option value="producer">{text.contentRole}</option><option value="marketer">{text.marketingRole}</option><option value="partner">{text.partnershipRole}</option></select></label>
+              <label className="field-wide">{text.fitReason}<textarea value={outreach.fitReason} onChange={(event) => setOutreach({ ...outreach, fitReason: event.target.value })} required maxLength={800} /></label>
+              <label className="field-wide">{text.mutualBenefit}<textarea value={outreach.mutualBenefit} onChange={(event) => setOutreach({ ...outreach, mutualBenefit: event.target.value })} required maxLength={800} /></label>
+              <label className="field-wide">{text.nextStep}<input value={outreach.nextStep} onChange={(event) => setOutreach({ ...outreach, nextStep: event.target.value })} placeholder={text.nextStepPlaceholder} maxLength={240} /></label>
+            </div>
+            <div className="application-actions"><button className="primary-btn" type="submit">{text.downloadOutreach} <span>↗</span></button><p className="privacy-note">{text.applicationLocal}</p></div>
+          </form>
+          <form className="application-form agreement-form" onSubmit={downloadAgreementDraft}>
+            <h3>{text.contractTitle}</h3>
+            <p className="form-intro">{text.contractIntro}</p>
+            <div className="application-fields">
+              <label>{text.projectName}<input value={agreement.projectName} onChange={(event) => setAgreement({ ...agreement, projectName: event.target.value })} required maxLength={160} /></label>
+              <label>{text.collaboratorName}<input value={agreement.collaborator} onChange={(event) => setAgreement({ ...agreement, collaborator: event.target.value })} required maxLength={160} /></label>
+              <label className="field-wide">{text.scope}<textarea value={agreement.scope} onChange={(event) => setAgreement({ ...agreement, scope: event.target.value })} required maxLength={1200} /></label>
+              <label className="field-wide">{text.deliverables}<textarea value={agreement.deliverables} onChange={(event) => setAgreement({ ...agreement, deliverables: event.target.value })} maxLength={1000} /></label>
+              <label className="field-wide">{text.milestones}<textarea value={agreement.milestones} onChange={(event) => setAgreement({ ...agreement, milestones: event.target.value })} maxLength={1000} /></label>
+              <label className="field-wide">{text.compensation}<textarea value={agreement.compensation} onChange={(event) => setAgreement({ ...agreement, compensation: event.target.value })} required maxLength={800} /></label>
+              <label className="field-wide">{text.ipTerms}<textarea value={agreement.ipTerms} onChange={(event) => setAgreement({ ...agreement, ipTerms: event.target.value })} maxLength={800} /></label>
+              <label>{text.duration}<input value={agreement.duration} onChange={(event) => setAgreement({ ...agreement, duration: event.target.value })} maxLength={240} /></label>
+              <label>{text.jurisdiction}<input value={agreement.jurisdiction} onChange={(event) => setAgreement({ ...agreement, jurisdiction: event.target.value })} required maxLength={160} /></label>
+            </div>
+            <div className="application-actions"><button className="primary-btn" type="submit">{text.draftAgreement} <span>↗</span></button><p className="privacy-note">{text.agreementLocal}</p></div>
+          </form>
+        </div>
       </section>
 
       <section className="about-section wrap" id="about">
