@@ -37,3 +37,13 @@ Official ing.ng material says it displays the payment details selected by the ac
 - Never accept an amount supplied by the browser as authoritative.
 - Never mark an order paid based on a redirect, query parameter, screenshot or customer assertion.
 - Do not create escrow or hold customer funds; use a licensed provider if escrow/custody is required.
+
+
+## Additional verification — 2026-12-27
+- Live Vercel state for `daramadsaza.ing.ng`: `verified=false`; TXT challenge at `_vercel.ing.ng` with value `vc-domain-verify=daramadsaza.ing.ng,b3c9aacf82de76492b5a`.
+- Vercel sees Cloudflare nameservers, but current A records do not match Vercel's recommended values; `misconfigured=true`. The connected Cloudflare account cannot access the `ing.ng` zone.
+- ing.ng's official developer page lists a one-time $9-per-name Custom DNS unlock. This alone does not satisfy Vercel's parent-zone ownership challenge at `_vercel.ing.ng`; ing.ng support must publish the TXT record or provide a supported delegation/verification method. No purchase was made.
+- The public `daramadsaza.ing.ng` page currently displays an ing.ng pay/wallet card. ing.ng is a payment-details directory, not a processor. Its documented `payment.received` webhook is for crypto received by a Pay Link wallet on Pro.
+- NOWPayments excludes Iran under its terms. CoinGate also enforces sanctions restrictions; do not connect either for an Iran-registered merchant without written confirmation that the merchant is eligible.
+- Preferred technical crypto alternative: self-hosted BTCPay Server with Greenfield invoice API and signed webhooks. It is non-custodial but requires always-on hosting; official starting specifications are roughly 2–4 GB RAM and 50–80 GB SSD depending on configuration. No paid server has been purchased.
+- An ing.ng browser sign-in setup session has been opened for the project profile. The account owner must sign in and save the profile; no password or API key was requested in chat.
