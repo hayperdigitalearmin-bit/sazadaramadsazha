@@ -25,7 +25,7 @@ Date: 2026-12-27
 Official ing.ng documentation says it is a directory/display layer for payment details and does not process or hold funds. Its API documents signed HMAC-SHA256 webhooks; the listed payment.received event is for crypto received by the ing.ng Pay Link wallet and is marked Pro. No generic bank/card processor, order-specific checkout or per-invoice lookup was confirmed for this account. Source: https://ing.ng/agents and https://www.ing.ng/.
 
 ## Remaining blockers
-1. Add the Vercel TXT verification record in the ing.ng DNS panel, then verify the domain. Vercel challenge currently reports host _vercel.ing.ng and value vc-domain-verify=daramadsaza.ing.ng,b3c9aacf82de76492b5a. Confirm the exact host/value in the Vercel domain panel before saving.
+1. Domain verification is blocked: Vercel requests TXT host _vercel.ing.ng with value vc-domain-verify=daramadsaza.ing.ng,b3c9aacf82de76492b5a. ing.ng documentation says custom DNS records/delegation require a one-time paid unlock and otherwise return HTTP 402. No paid unlock was purchased; explicit owner approval is required before any paid action.
 2. Ensure the domain points to the Vercel app after verification; do not overwrite existing DNS records or redirect settings blindly.
 3. Configure Supabase Auth Site URL and allowed redirect URLs for https://daramadsaza.ing.ng.
 4. Connect an actual payment provider that supports unique invoice references and signed webhook/API verification. ing.ng alone does not provide this for generic bank/card transfers.
