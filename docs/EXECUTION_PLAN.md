@@ -24,7 +24,7 @@ Updated: 2026-12-27
 Official ing.ng information says it displays payment details and funds move directly to the owner's bank/wallet/payment app; it is not itself a payment processor or custodian. The public Agent API documents HMAC-SHA256 webhooks, with payment.received specifically for crypto landing in an ing.ng Pay Link wallet on Pro. No generic bank/card checkout or invoice lookup by order_id has been verified for this account. Do not represent the current integration as automatic payment processing.
 
 ## Remaining
-1. Add the Vercel TXT verification challenge in ing.ng DNS, then verify the custom domain.
+1. Domain verification requires TXT host _vercel.ing.ng. ing.ng documentation says custom DNS records/delegation need a one-time paid unlock; keep this blocked unless the owner explicitly approves the cost.
 2. Confirm domain routing to Vercel and set Supabase Auth Site URL + allowed redirect URLs.
 3. Select and connect an eligible payment provider with order-specific invoice creation and signed payment confirmation. Do not use any provider that does not support the merchant's real jurisdiction and legal status.
 4. If using crypto, configure the chosen network/token and receiving address securely in provider settings; never put private keys in the application or chat.
