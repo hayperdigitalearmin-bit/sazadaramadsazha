@@ -1,45 +1,54 @@
 # Daramadsazha — Execution Plan
 Updated: 2026-12-27
 
-## Verified baseline
-- GitHub repository: hayperdigitalearmin-bit/sazadaramadsazha (public; connected account has admin/push access).
-- Default branch: main.
-- Vercel project: daramadsazha (Next.js); latest deployment state: READY.
-- Supabase account connection is available, but no Supabase projects are currently listed.
-- package.json currently lists Next.js, React, React DOM, TypeScript and type packages. No Supabase client, payment SDK, CRM SDK or upload SDK is currently declared.
-- The README is currently only a short project title; this plan is the operational handoff.
+## Verified implementation status
+- GitHub repository: `hayperdigitalearmin-bit/sazadaramadsazha`, default branch `main`; GitHub connector has admin/push access.
+- Vercel project `daramadsazha` exists. Its existing project record has no linked Git repository (`repo: null`).
+- Vercel's Git integration rejected linking this repository with `repo_no_access`; do not retry until the repository is granted to the Vercel GitHub App/installation.
+- A preview deployment was created directly from the committed source snapshot: `dpl_91WF1JEddEQY9aHFVd8JB1ZYak4s`; build status must be checked before sharing as usable.
+- Supabase project `daramadsazha` is active in `eu-central-1`: `tnpxthlwdqlnpaxufbrd`.
+- Vercel environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` were added for production, preview and development. No service-role key is present in client configuration.
+- Database contains 11 service categories, 11 active services and 11 quote-based starter products, plus order_items.
+- RLS is enabled on all 12 public application tables. Security advisor currently returns no security findings.
+- Permission checks confirm customers cannot update profile roles, set order status on insert, or set line-item prices.
 
 ## Product scope
-A bilingual Persian/English service marketplace with a space/galaxy visual identity. Service categories include website and app development, Telegram bots and mini apps, games, music, music videos, video production and consulting. Include collaborator onboarding for designers and marketers, plus country-aware payment instructions.
+Bilingual Persian/English marketplace with a space/galaxy visual identity. Services: websites, apps, Telegram bots and mini apps, games, music, music videos, video production, design, marketing, consulting and payment integration consulting.
 
-## Delivery sequence
-1. Stabilize repository and deployment: verify Vercel Git integration, build command, environment-variable handling and preview/production separation.
-2. Data foundation: create a Supabase project only after selecting the user's organization and confirming any quoted non-zero cost. Define customers, services, products, orders, order_events, collaborators, quotes, payment_attempts, coupons and campaign_attribution.
-3. Security: enable RLS on every exposed table; customer access is limited to their own records; admin operations use server-side authorization. Never expose service-role/secret keys in browser code.
-4. Storefront: bilingual catalog, product/service detail pages, quote request, customer account, accessible responsive UI and SEO metadata.
-5. Order workflow: draft -> quote_pending -> awaiting_customer_approval -> awaiting_payment -> paid_pending_review -> in_progress -> review -> delivered -> closed; include cancelled/refunded states where appropriate.
-6. Payment adapter: after customer approves the final quote, create a payment instruction/link using the verified provider method. The configured Bamin destination is https://www.daramadsaza.ing.ng, but do not treat a redirect or screenshot as proof of payment. Require provider-side verification/webhook or a documented manual reconciliation process before marking an order paid.
-7. Admin and collaborators: role-based admin dashboard, designer/marketer applications, task assignment, delivery files, audit trail and contract workflow.
-8. Growth: campaign attribution, coupon/referral codes, content calendar, analytics and weekly revenue reporting.
-9. Automation: order notifications, abandoned-quote follow-up, status updates and twice-daily marketing review. Outbound messages and paid campaigns require appropriate account authorization and budget approval.
+## Implemented
+1. Supabase schema for profiles, categories, services, products, orders, order items, quotes, order events, payment attempts, collaborator applications, coupons and campaign attribution.
+2. RLS policies and restricted column privileges; admin authorization helper moved into a non-exposed `private` schema.
+3. Initial service catalog and quote-based products.
+4. Customer sign-up/sign-in and order request page at `/order`.
+5. Admin sign-in and protected order overview at `/admin`.
+6. Supabase browser client and Vercel public environment variables.
+7. GitHub execution plan and project source updates.
+
+## Remaining delivery sequence
+1. Verify preview deployment build and inspect rendered pages.
+2. Connect Vercel's GitHub App to this repository so future pushes deploy automatically. Current blocker: Vercel Git integration lacks repo access.
+3. Have the owner create their first account through `/order`; then assign the admin role through a trusted database operation. Do not ask for or store the user's password.
+4. Configure Supabase Auth site URL and allowed redirect URLs after the final domain is selected.
+5. Add admin workflows for quotes, status changes, collaborator review, product management and delivery files.
+6. Verify Bamin payment-link/API/webhook capabilities before enabling checkout. A redirect or screenshot is not proof of payment; use provider verification or documented manual reconciliation.
+7. Add Telegram notifications, email updates, marketing analytics and automation after relevant account connections.
 
 ## Payment and domain constraints
 - Free-first until revenue; do not introduce recurring paid services without explicit approval.
-- Do not buy a domain, change DNS, or publish to a new independent domain without explicit approval.
-- Bamin destination above is a requested destination, not a verified payment gateway. Confirm its payment-link/API/webhook capabilities before enabling checkout.
-- Do not store card data or payment credentials in this application.
+- Do not buy a domain or change DNS without explicit approval.
+- Intended Bamin destination: `https://www.daramadsaza.ing.ng`. This is not yet verified as a payment gateway.
+- No payment is marked successful without provider-side verification or manual reconciliation.
+- Never store card details or payment credentials in the app.
 
-## Integration inventory
-- Existing: GitHub, Vercel, Cloudflare, Supabase connector, Gmail, Google Calendar, Canva, Figma, TinyFish and Supermetrics are available/connected in the user's ChatGPT workspace as previously reported.
-- Supabase project itself: not found at the latest check.
-- Payment provider: pending verification.
-- Telegram bot: pending bot token and webhook setup; never commit tokens to Git.
-- Booking and e-signature integrations are optional and should only be connected if the user chooses to use them.
+## Security requirements
+- Never expose Supabase secret/service-role keys in browser code or Git.
+- Do not allow users to change their own role or set paid order statuses/prices.
+- Admin privileges are assigned only through trusted server/database operations.
+- Keep production deployment protection unchanged until its effect is reviewed.
 
 ## Definition of done
-- Build passes and preview deployment is verified.
-- Database schema and RLS policies are tested.
-- Order creation, quote approval, payment verification and delivery are tested end-to-end in a non-production/test flow.
-- Admin routes are protected; secrets are server-only.
-- No payment is marked successful based only on a browser redirect.
-- Customer-facing domain and payment routing are activated only after explicit domain/DNS approval and provider verification.
+- Build passes and preview pages are manually verified.
+- GitHub push-to-deploy is connected.
+- Auth, RLS and role boundaries are tested.
+- Order creation, quote approval, verified payment and delivery work end-to-end in a non-production test.
+- Customer-facing domain and payment routing are activated only after provider verification and required domain approvals.
