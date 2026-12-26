@@ -9,8 +9,9 @@ Updated: 2026-12-27
 - Supabase Edge Functions with JWT enforcement: admin-issue-invoice, customer-confirm-invoice, admin-verify-payment.
 - Customer invoice screen at /pay; /?order_id=<uuid> rewrites to the invoice screen.
 - Admin UI can issue final invoices and record manual payment reconciliation after independently checking the receiving account/provider.
-- Vercel custom domain daramadsaza.ing.ng added to project; verification is pending.
-- Storefront CI setup-node failure fixed by removing npm cache lookup while repository has no package lockfile.
+- Vercel custom domain daramadsaza.ing.ng added to project; verification is pending. The challenge host returned by Vercel is _vercel.ing.ng, outside the user's subdomain zone unless ing.ng support provides a parent-level TXT record.
+- Storefront CI setup-node failure fixed by removing npm cache lookup while repository has no package lockfile; latest GitHub CI and payment-standard workflows pass.
+- Fresh Git-sourced Vercel preview is READY at https://daramadsazha-oxbkwlmlb-esi3729-1365.vercel.app (still protected by Vercel SSO).
 
 ## Payment lifecycle
 1. Admin issues a final quote/invoice.
