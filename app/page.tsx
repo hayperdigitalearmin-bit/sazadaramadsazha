@@ -1,67 +1,64 @@
-"use client";
+import Link from "next/link";
+import { serviceCatalog } from "@/lib/catalog";
 
-import { useState } from "react";
-
-const faServices = [
-  { icon: "✦", title: "طراحی و توسعه وب‌سایت", desc: "وب‌سایت شرکتی، فروشگاهی و صفحات فرود متناسب با کسب‌وکار شما.", tag: "وب و نرم‌افزار" },
-  { icon: "⌘", title: "ساخت اپلیکیشن و ربات", desc: "اپلیکیشن، ربات تلگرام و مینی‌اپ برای ساده‌تر کردن کارها.", tag: "وب و نرم‌افزار" },
-  { icon: "♫", title: "تولید موسیقی و آهنگ", desc: "ساخت آهنگ سفارشی، تنظیم، هویت صوتی و پروژه‌های موسیقی.", tag: "صوت و موسیقی" },
-  { icon: "▶", title: "ساخت موزیک‌ویدئو و ویدئو", desc: "ویدئوهای تبلیغاتی، موزیک‌ویدئو و محتوای تصویری خلاقانه.", tag: "ویدئو و محتوا" },
-  { icon: "◈", title: "طراحی بازی و تجربه تعاملی", desc: "ایده‌پردازی و تولید بازی‌ها و تجربه‌های دیجیتال.", tag: "تجربه دیجیتال" },
-  { icon: "◎", title: "مشاوره و راه‌اندازی دیجیتال", desc: "بررسی ایده، انتخاب فناوری و طراحی مسیر اجرای پروژه.", tag: "مشاوره" }
-];
-
-const enServices = [
-  { icon: "✦", title: "Website Design & Development", desc: "Business websites, online stores and landing pages.", tag: "Web & Software" },
-  { icon: "⌘", title: "Apps, Bots & Mini Apps", desc: "Mobile apps, Telegram bots and mini apps for your workflow.", tag: "Web & Software" },
-  { icon: "♫", title: "Music & Song Production", desc: "Custom songs, arrangements, sound identity and music projects.", tag: "Audio & Music" },
-  { icon: "▶", title: "Music Videos & Video Production", desc: "Promotional videos, music videos and creative visual content.", tag: "Video & Content" },
-  { icon: "◈", title: "Games & Interactive Experiences", desc: "Concept development and production of digital experiences.", tag: "Digital Experiences" },
-  { icon: "◎", title: "Digital Consulting", desc: "Idea validation, technology selection and project roadmaps.", tag: "Consulting" }
+const highlights = [
+  { icon:"◇", title:"سفارش شفاف", desc:"محدوده، زمان، تحویل و مبلغ پیش از شروع مشخص می‌شود." },
+  { icon:"⌘", title:"شبکه متخصصان", desc:"طراح، توسعه‌دهنده و بازاریاب در یک فرایند همکاری." },
+  { icon:"◉", title:"پیگیری مرحله‌ای", desc:"وضعیت درخواست، بازبینی و تحویل قابل پیگیری است." }
 ];
 
 export default function Home() {
-  const [lang, setLang] = useState<"fa" | "en">("fa");
-  const isFa = lang === "fa";
-  const services = isFa ? faServices : enServices;
   return (
-    <main className={isFa ? "site fa" : "site en"} dir={isFa ? "rtl" : "ltr"}>
-      <div className="space-glow glow-one" /><div className="space-glow glow-two" />
-      <header className="topbar wrap">
-        <a className="brand" href="#" aria-label="Daramadsazha home"><span className="brand-mark">D</span><span>daramadsazha<span className="brand-dot">.</span></span></a>
-        <nav className="nav-links"><a href="#services">{isFa ? "خدمات" : "Services"}</a><a href="#process">{isFa ? "مراحل همکاری" : "How it works"}</a><a href="#about">{isFa ? "درباره ما" : "About"}</a></nav>
-        <div className="top-actions"><button className="lang-switch" onClick={() => setLang(isFa ? "en" : "fa")}>{isFa ? "EN" : "فا"}</button><a className="small-cta" href="#services">{isFa ? "شروع پروژه" : "Start a project"} <span>↗</span></a></div>
+    <main className="space-site" dir="rtl">
+      <div className="ambient ambient-violet" /><div className="ambient ambient-cyan" />
+      <header className="site-header shell">
+        <Link className="brand" href="/"><span className="brand-symbol">D</span><span>DARAMADSAZAN<span className="brand-accent"> SPACE</span></span></Link>
+        <nav className="main-nav"><a href="#services">خدمات</a><a href="#how">مراحل سفارش</a><Link href="/join">همکاری با ما</Link><Link href="/contracts">قراردادها</Link></nav>
+        <div className="header-actions"><a className="header-link" href="#services">شروع سفارش <span>↗</span></a><Link className="header-admin" href="/admin">مدیریت</Link></div>
       </header>
 
-      <section className="hero wrap">
+      <section className="hero shell">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> {isFa ? "استودیوی خلاقیت و فناوری" : "CREATIVE & TECHNOLOGY STUDIO"}</div>
-          <h1>{isFa ? <>ایده‌ات را به<br/><span className="gradient-text">دنیای دیجیتال</span> تبدیل کن.</> : <>Turn your idea into<br/><span className="gradient-text">something digital.</span></>}</h1>
-          <p className="hero-sub">{isFa ? "از اولین جرقه تا محصول نهایی؛ خدمات طراحی، توسعه، موسیقی و ویدئو را در یک مسیر حرفه‌ای سفارش بده." : "From the first spark to the final product — commission design, development, music and video in one creative space."}</p>
-          <div className="hero-actions"><a className="primary-btn" href="#services">{isFa ? "کشف خدمات" : "Explore services"} <span>↗</span></a><a className="text-link" href="#process">{isFa ? "مراحل اجرا" : "How it works"} <span>⌄</span></a></div>
-          <div className="trust-line"><span>✧</span>{isFa ? "خدمات متنوع، یک نقطه شروع، یک تیم خلاق" : "Many services. One starting point. One creative team."}</div>
+          <div className="eyebrow"><span className="live-dot" /> بازار خدمات دیجیتال و خلاقیت</div>
+          <h1>ایده‌ات را به<br/><span className="gradient-word">یک محصول واقعی</span><br/>تبدیل کن.</h1>
+          <p className="hero-lead">از طراحی وب‌سایت و اپلیکیشن تا ربات، بازی، موسیقی و ویدیو؛ خدمتت را انتخاب کن، محدوده را مشخص کن و با متخصص مناسب وارد همکاری شو.</p>
+          <div className="hero-buttons"><a className="btn-primary" href="#services">کشف خدمات <span>↗</span></a><Link className="btn-ghost" href="/join">به شبکه متخصصان بپیوند</Link></div>
+          <div className="hero-proof"><span>✦</span> سفارش شفاف · همکاری مرحله‌ای · مسیر رشد مشترک</div>
         </div>
-        <div className="hero-art" aria-label="Abstract orbital planet illustration">
-          <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit orbit-c" />
-          <div className="planet"><div className="planet-shine" /><div className="planet-ring" /></div>
-          <div className="float-card card-top"><span className="float-icon">✦</span><span>{isFa ? "ایده‌پردازی" : "IDEATION"}</span></div>
-          <div className="float-card card-bottom"><span className="float-icon">⌘</span><span>{isFa ? "ساخت و اجرا" : "BUILD & CREATE"}</span></div>
-          <div className="star star-a">✧</div><div className="star star-b">✦</div><div className="star star-c">·</div>
+        <div className="hero-visual" aria-label="نمایش گرافیکی بازار خدمات دیجیتال">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
+          <div className="planet-core"><span>D</span><i /></div>
+          <div className="float-panel panel-web"><b>✦</b><span>WEB & APP</span><small>طراحی و توسعه</small></div>
+          <div className="float-panel panel-creative"><b>♫</b><span>CREATIVE</span><small>موسیقی و ویدیو</small></div>
+          <div className="float-panel panel-growth"><b>↗</b><span>GROWTH</span><small>بازاریابی و رشد</small></div>
+          <span className="spark spark-a">✧</span><span className="spark spark-b">✦</span><span className="spark spark-c">·</span>
         </div>
       </section>
 
-      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>06+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
-
-      <section className="services-section wrap" id="services">
-        <div className="section-heading"><div><div className="eyebrow">{isFa ? "چه کاری انجام می‌دهیم؟" : "WHAT WE DO"}</div><h2>{isFa ? "خدماتی برای ساختن ایده‌های بزرگ" : "Services built around big ideas"}</h2></div><p>{isFa ? "خدمت موردنظرت را انتخاب کن؛ جزئیات و مسیر اجرا در مرحله ثبت سفارش مشخص می‌شود." : "Choose a service. We’ll shape the scope and delivery plan together."}</p></div>
-        <div className="service-grid">{services.map((s, i) => <article className="service-card" key={s.title}><div className="service-top"><span className="service-icon">{s.icon}</span><span className="service-number">0{i + 1}</span></div><div className="service-tag">{s.tag}</div><h3>{s.title}</h3><p>{s.desc}</p><a href="#process" className="card-link">{isFa ? "مشاهده مراحل" : "View process"} <span>↗</span></a></article>)}</div>
+      <section className="trust-strip shell">
+        <div><strong>۱۲</strong><span>شاخه اصلی خدمات</span></div><div><strong>۵۰+</strong><span>قالب و زیرشاخه قابل سفارش</span></div><div><strong>۳</strong><span>مسیر همکاری: مشتری، طراح، بازاریاب</span></div><div><strong>۰</strong><span>هزینه اجباری برای ثبت درخواست اولیه</span></div>
       </section>
 
-      <section className="process-section" id="process"><div className="wrap process-inner"><div><div className="eyebrow">{isFa ? "ساده، شفاف، مرحله‌به‌مرحله" : "SIMPLE. CLEAR. STEP BY STEP."}</div><h2>{isFa ? <>از ایده تا تحویل،<br/>همراهت هستیم.</> : <>From idea to delivery,<br/>we’re with you.</>}</h2><p>{isFa ? "ابتدا نیازت را می‌شنویم، سپس محدوده کار و زمان‌بندی را مشخص می‌کنیم و بعد از تأیید تو، تولید آغاز می‌شود." : "We understand your needs, define the scope and timeline, then start production after your approval."}</p></div><div className="steps"><div className="step"><b>01</b><div><strong>{isFa ? "ثبت نیاز" : "Share your brief"}</strong><span>{isFa ? "توضیح ایده و نتیجه مورد انتظار" : "Tell us what you want to achieve."}</span></div></div><div className="step"><b>02</b><div><strong>{isFa ? "برآورد و توافق" : "Scope & estimate"}</strong><span>{isFa ? "تعیین هزینه، زمان و جزئیات" : "Agree on scope, cost and timing."}</span></div></div><div className="step"><b>03</b><div><strong>{isFa ? "تولید و تحویل" : "Create & deliver"}</strong><span>{isFa ? "اجرا، بازبینی و تحویل خروجی" : "Production, review and delivery."}</span></div></div></div></div></section>
+      <section className="section shell" id="services">
+        <div className="section-intro"><div><div className="eyebrow">EXPLORE THE UNIVERSE</div><h2>خدمات را انتخاب کن؛<br/><span className="gradient-word">قالب مناسبش آماده است.</span></h2></div><p>هر دسته صفحه اختصاصی، زیرشاخه‌های مستقل، نمونه ساختار تحویل و مسیر ثبت درخواست دارد. برای هر سفارش، قیمت و محدوده پس از بررسی نیاز تعیین می‌شود.</p></div>
+        <div className="category-grid">{serviceCatalog.map((category, index) => (
+          <Link className={`category-card accent-${category.accent}`} href={`/services/${category.slug}`} key={category.slug}>
+            <div className="category-top"><span className="category-icon">{category.icon}</span><span className="category-index">{String(index+1).padStart(2,"0")}</span></div>
+            <h3>{category.title}</h3><p>{category.summary}</p>
+            <div className="category-bottom"><span>{category.subcategories.length} قالب آماده</span><span className="arrow-circle">↗</span></div>
+          </Link>
+        ))}</div>
+      </section>
 
-      <section className="about-section wrap" id="about"><div className="about-orb">✧</div><div><div className="eyebrow">{isFa ? "درباره DARAMADSAZHA" : "ABOUT DARAMADSAZHA"}</div><h2>{isFa ? "یک خانه برای خدمات دیجیتال." : "One home for digital services."}</h2><p>{isFa ? "Daramadsazha بستری برای ارتباط ایده‌ها با متخصصان خلاق و فنی است؛ با تمرکز بر کیفیت، شفافیت و همکاری بلندمدت." : "Daramadsazha connects ideas with creative and technical talent, with a focus on quality, clarity and long-term collaboration."}</p></div></section>
+      <section className="why-section" id="how"><div className="shell">
+        <div className="section-intro"><div><div className="eyebrow">BUILT FOR COLLABORATION</div><h2>یک مسیر روشن،<br/><span className="gradient-word">از درخواست تا تحویل.</span></h2></div><p>فرایند طوری طراحی می‌شود که مشتری، متخصص و مدیر پروژه در هر مرحله بدانند چه چیزی توافق شده و قدم بعدی چیست.</p></div>
+        <div className="feature-grid">{highlights.map((item) => <article className="feature-card" key={item.title}><span>{item.icon}</span><h3>{item.title}</h3><p>{item.desc}</p></article>)}</div>
+        <div className="workflow"><div className="workflow-step"><b>01</b><strong>انتخاب خدمت</strong><small>دسته و قالب موردنیاز</small></div><span className="workflow-arrow">←</span><div className="workflow-step"><b>02</b><strong>شرح نیاز</strong><small>جزئیات و فایل‌های لازم</small></div><span className="workflow-arrow">←</span><div className="workflow-step"><b>03</b><strong>برآورد و توافق</strong><small>قیمت، زمان و قرارداد</small></div><span className="workflow-arrow">←</span><div className="workflow-step"><b>04</b><strong>اجرا و تحویل</strong><small>بازبینی و تأیید نهایی</small></div></div>
+      </div></section>
 
-      <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#"><span className="brand-mark">D</span><span>daramadsazha<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} Daramadsazha</span><span>{isFa ? "نسخه اولیه فروشگاه — در حال توسعه" : "Storefront preview — under development"}</span><a href="/admin" style={{color:"inherit",textDecoration:"none"}}>{isFa ? "ورود مدیر" : "Admin"}</a></div></footer>
+      <section className="join-banner shell"><div><div className="eyebrow">GROW WITH US</div><h2>متخصصی یا بازاریاب؟<br/><span className="gradient-word">جای تو در این شبکه خالی است.</span></h2><p>پروفایل حرفه‌ای بساز، تخصص و نمونه‌کارت را معرفی کن و برای همکاری پروژه‌ای یا معرفی مشتری درخواست بده.</p></div><div className="join-actions"><Link className="btn-primary" href="/join?role=designer">ثبت‌نام طراحان</Link><Link className="btn-outline" href="/join?role=marketer">ثبت‌نام بازاریابان</Link><Link className="contract-link" href="/contracts">مشاهده سازوکار قراردادها ↗</Link></div></section>
+
+      <footer className="site-footer"><div className="shell footer-row"><Link className="brand" href="/"><span className="brand-symbol">D</span><span>DARAMADSAZAN<span className="brand-accent"> SPACE</span></span></Link><span>بازار خدمات دیجیتال و همکاری خلاق</span><span>© {new Date().getFullYear()} Daramadsazan Space</span></div><div className="shell footer-note">نسخه توسعه‌ای: درخواست‌ها و فرم‌های همکاری تا زمان اتصال Backend در مرورگر ثبت نهایی نمی‌شوند. پرداخت زنده نیز تا تأیید فنی مقصد و سفارش فعال نیست.</div></footer>
     </main>
   );
 }
