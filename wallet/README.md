@@ -4,7 +4,7 @@
 The selected address is exactly:
 - https://daramadsaza.ing.ng
 
-The domain has been added to the Vercel project daramadsazha, but Vercel reports it as unverified. A DNS TXT challenge is still required. Do not enable live redirects until the domain resolves to this application and the invoice page has been verified on that hostname.
+The domain has been added to the Vercel project daramadsazha, but Vercel reports it as unverified. Its challenge currently asks for TXT at _vercel.ing.ng. ing.ng documentation says custom DNS records/delegation require a one-time paid unlock and return HTTP 402 otherwise. Do not buy or unlock this without the owner's explicit approval; do not enable live redirects until the domain resolves to this application and the invoice page has been verified on that hostname.
 
 ## ing.ng capability boundary
 Official ing.ng material says it displays the payment details selected by the account owner and funds move directly to the owner's bank, wallet or payment app; ing.ng does not hold, route or process funds. Its Agent API documents HMAC-SHA256 webhooks, but the listed payment.received event is specifically for crypto arriving in an ing.ng pay-link wallet and is marked Pro. No general card/bank gateway, order-specific checkout API or invoice lookup by order_id has been established for this account.
@@ -28,7 +28,7 @@ Official ing.ng material says it displays the payment details selected by the ac
 
 ## Current limitations
 - The ing.ng account's payment method details, plan entitlement, supported networks and transaction-level verification are not available to the app yet.
-- The Vercel custom-domain DNS challenge is pending. Until the TXT record is added and verification succeeds, the canonical hostname cannot be considered live on this application.
+- The Vercel custom-domain DNS challenge is pending. The required TXT record is at _vercel.ing.ng; ing.ng says custom DNS records are a paid one-time unlock, so the current free-first setup cannot complete this step unless the owner explicitly approves that charge.
 - Supabase Auth redirect/site URL configuration must include the final hostname.
 - No live redirect or automatic payment webhook is enabled.
 
