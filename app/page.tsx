@@ -61,7 +61,7 @@ export default function Home() {
 
       <section className="about-section wrap" id="about"><div className="about-orb">✧</div><div><div className="eyebrow">{isFa ? "درباره DARAMADSAZHA" : "ABOUT DARAMADSAZHA"}</div><h2>{isFa ? "یک خانه برای خدمات دیجیتال." : "One home for digital services."}</h2><p>{isFa ? "Daramadsazha بستری برای ارتباط ایده‌ها با متخصصان خلاق و فنی است؛ با تمرکز بر کیفیت، شفافیت و همکاری بلندمدت." : "Daramadsazha connects ideas with creative and technical talent, with a focus on quality, clarity and long-term collaboration."}</p></div></section>
 
-      <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#"><span className="brand-mark">D</span><span>daramadsazha<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} Daramadsazha</span><span>{isFa ? "نسخه اولیه فروشگاه — در حال توسعه" : "Storefront preview — under development"}</span></div></footer>
+      <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#"><span className="brand-mark">D</span><span>daramadsazha<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} Daramadsazha</span><span>{isFa ? "نسخه اولیه فروشگاه — در حال توسعه" : "Storefront preview — under development"}</span><a href="/admin" style={{color:"inherit",textDecoration:"none"}}>{isFa ? "ورود مدیر" : "Admin"}</a></div></footer>
     </main>
   );
 }
