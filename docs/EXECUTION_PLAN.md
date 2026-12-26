@@ -36,7 +36,7 @@ Bilingual Persian/English marketplace with a space/galaxy visual identity. Servi
 ## Payment and domain constraints
 - Free-first until revenue; do not introduce recurring paid services without explicit approval.
 - Do not buy a domain or change DNS without explicit approval.
-- Intended Bamin destination: `https://www.daramadsaza.ing.ng`. This is not yet verified as a payment gateway.
+- Intended receiving address: `https://www.daramadsaza.ing.ng`. Official ing.ng docs describe `*.ing.ng` identities/wallets and signed webhooks; `payment.received` is available for the Pro pay-link wallet. This is not verified as a general card/bank gateway or order-specific checkout. The address is a subdomain, not an independent root domain. See https://www.ing.ng/agents.
 - No payment is marked successful without provider-side verification or manual reconciliation.
 - Never store card details or payment credentials in the app.
 
