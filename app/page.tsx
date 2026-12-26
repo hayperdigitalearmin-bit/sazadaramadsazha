@@ -4,20 +4,30 @@ import { useState } from "react";
 
 const faServices = [
   { icon: "✦", title: "طراحی و توسعه وب‌سایت", desc: "وب‌سایت شرکتی، فروشگاهی و صفحات فرود متناسب با کسب‌وکار شما.", tag: "وب و نرم‌افزار" },
-  { icon: "⌘", title: "ساخت اپلیکیشن و ربات", desc: "اپلیکیشن، ربات تلگرام و مینی‌اپ برای ساده‌تر کردن کارها.", tag: "وب و نرم‌افزار" },
-  { icon: "♫", title: "تولید موسیقی و آهنگ", desc: "ساخت آهنگ سفارشی، تنظیم، هویت صوتی و پروژه‌های موسیقی.", tag: "صوت و موسیقی" },
-  { icon: "▶", title: "ساخت موزیک‌ویدئو و ویدئو", desc: "ویدئوهای تبلیغاتی، موزیک‌ویدئو و محتوای تصویری خلاقانه.", tag: "ویدئو و محتوا" },
-  { icon: "◈", title: "طراحی بازی و تجربه تعاملی", desc: "ایده‌پردازی و تولید بازی‌ها و تجربه‌های دیجیتال.", tag: "تجربه دیجیتال" },
-  { icon: "◎", title: "مشاوره و راه‌اندازی دیجیتال", desc: "بررسی ایده، انتخاب فناوری و طراحی مسیر اجرای پروژه.", tag: "مشاوره" }
+  { icon: "▣", title: "طراحی اپلیکیشن", desc: "اپلیکیشن‌های موبایل و وب برای محصولات و کسب‌وکارها.", tag: "اپلیکیشن" },
+  { icon: "⌘", title: "ربات و مینی‌اپ تلگرام", desc: "ساخت ربات، مینی‌اپ و اتوماسیون اختصاصی تلگرام.", tag: "تلگرام" },
+  { icon: "◈", title: "طراحی و ساخت بازی", desc: "ایده‌پردازی، نمونه‌سازی و توسعه بازی‌های دیجیتال.", tag: "بازی و سرگرمی" },
+  { icon: "♫", title: "تولید موسیقی و آهنگ", desc: "ساخت آهنگ سفارشی، تنظیم، میکس و مسترینگ.", tag: "صوت و موسیقی" },
+  { icon: "♪", title: "ساخت موزیک‌ویدئو", desc: "تولید موزیک‌ویدئو با سناریو، اجرا و تدوین خلاقانه.", tag: "موزیک‌ویدئو" },
+  { icon: "▶", title: "تولید و تدوین ویدئو", desc: "تیزر تبلیغاتی، ویدئوی معرفی محصول و محتوای تصویری.", tag: "ویدئو و محتوا" },
+  { icon: "✧", title: "طراحی گرافیک و هویت بصری", desc: "طراحی لوگو، هویت برند و محتوای گرافیکی.", tag: "طراحی" },
+  { icon: "◎", title: "بازاریابی و تبلیغات", desc: "طراحی کمپین، برنامه رشد و جذب مشتری.", tag: "بازاریابی" },
+  { icon: "⌖", title: "مشاوره تخصصی", desc: "مشاوره فنی و کسب‌وکار و تدوین نقشه راه اجرا.", tag: "مشاوره" },
+  { icon: "⇄", title: "راهکارهای پرداخت", desc: "بررسی و طراحی اتصال روش‌های پرداخت متناسب با بازار هدف.", tag: "پرداخت و یکپارچه‌سازی" }
 ];
 
 const enServices = [
   { icon: "✦", title: "Website Design & Development", desc: "Business websites, online stores and landing pages.", tag: "Web & Software" },
-  { icon: "⌘", title: "Apps, Bots & Mini Apps", desc: "Mobile apps, Telegram bots and mini apps for your workflow.", tag: "Web & Software" },
-  { icon: "♫", title: "Music & Song Production", desc: "Custom songs, arrangements, sound identity and music projects.", tag: "Audio & Music" },
-  { icon: "▶", title: "Music Videos & Video Production", desc: "Promotional videos, music videos and creative visual content.", tag: "Video & Content" },
-  { icon: "◈", title: "Games & Interactive Experiences", desc: "Concept development and production of digital experiences.", tag: "Digital Experiences" },
-  { icon: "◎", title: "Digital Consulting", desc: "Idea validation, technology selection and project roadmaps.", tag: "Consulting" }
+  { icon: "▣", title: "App Development", desc: "Mobile and web applications for products and businesses.", tag: "Applications" },
+  { icon: "⌘", title: "Telegram Bots & Mini Apps", desc: "Custom Telegram bots, mini apps and automation.", tag: "Telegram" },
+  { icon: "◈", title: "Game Development", desc: "Concepts, prototypes and digital game development.", tag: "Games" },
+  { icon: "♫", title: "Music & Song Production", desc: "Custom songs, arrangements, mixing and mastering.", tag: "Audio & Music" },
+  { icon: "♪", title: "Music Video Production", desc: "Music videos with creative concepts, performance and editing.", tag: "Music Videos" },
+  { icon: "▶", title: "Video Production & Editing", desc: "Promos, product videos and creative visual content.", tag: "Video & Content" },
+  { icon: "✧", title: "Graphic & Brand Design", desc: "Logos, brand identity and graphic creative.", tag: "Design" },
+  { icon: "◎", title: "Marketing & Advertising", desc: "Campaign planning, growth strategy and customer acquisition.", tag: "Marketing" },
+  { icon: "⌖", title: "Expert Consulting", desc: "Technical and business advice with practical roadmaps.", tag: "Consulting" },
+  { icon: "⇄", title: "Payment Solutions", desc: "Assess payment methods and integration for target markets.", tag: "Payments & Integration" }
 ];
 
 export default function Home() {
@@ -50,7 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>06+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
+      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>11+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
 
       <section className="services-section wrap" id="services">
         <div className="section-heading"><div><div className="eyebrow">{isFa ? "چه کاری انجام می‌دهیم؟" : "WHAT WE DO"}</div><h2>{isFa ? "خدماتی برای ساختن ایده‌های بزرگ" : "Services built around big ideas"}</h2></div><p>{isFa ? "خدمت موردنظرت را انتخاب کن؛ جزئیات و مسیر اجرا در مرحله ثبت سفارش مشخص می‌شود." : "Choose a service. We’ll shape the scope and delivery plan together."}</p></div>
