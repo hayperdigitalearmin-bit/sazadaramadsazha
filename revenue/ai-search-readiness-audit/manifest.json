@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "slug": "ai-search-readiness-audit",
+  "project": "Daramadsazan Space",
+  "type": "sub-branch",
+  "status": "hypothesis-designed-not-market-validated",
+  "created_on": "2026-12-27",
+  "score": {
+    "problem_severity": 14,
+    "demand_evidence": 11,
+    "product_fit": 14,
+    "time_to_first_customer": 10,
+    "cost": 9,
+    "distribution": 6,
+    "risk": 8,
+    "total": 72
+  },
+  "score_note": "Preliminary desk-research score only; no customer interviews or paid conversion evidence.",
+  "budget": 0,
+  "pricing": "not-set",
+  "payment_live": false,
+  "public_release": false,
+  "sources": [
+    "https://pilotdigital.com/services/ai-search-optimization/ai-search-visibility-audit/",
+    "https://emilyjourney.com/ai-search-visibility-package/",
+    "https://zharftechno.ir/pricing"
+  ],
+  "owner_approval_required_for": [
+    "public_release",
+    "customer_outreach",
+    "pricing_commitment",
+    "payment_activation",
+    "contract",
+    "production_deploy"
+  ]
+}
