@@ -13,7 +13,8 @@ const faServices = [
   { icon: "✧", title: "طراحی گرافیک و هویت بصری", desc: "طراحی لوگو، هویت برند و محتوای گرافیکی.", tag: "طراحی" },
   { icon: "◎", title: "بازاریابی و تبلیغات", desc: "طراحی کمپین، برنامه رشد و جذب مشتری.", tag: "بازاریابی" },
   { icon: "⌖", title: "مشاوره تخصصی", desc: "مشاوره فنی و کسب‌وکار و تدوین نقشه راه اجرا.", tag: "مشاوره" },
-  { icon: "⇄", title: "راهکارهای پرداخت", desc: "بررسی و طراحی اتصال روش‌های پرداخت متناسب با بازار هدف.", tag: "پرداخت و یکپارچه‌سازی" }
+  { icon: "⇄", title: "راهکارهای پرداخت", desc: "بررسی و طراحی اتصال روش‌های پرداخت متناسب با بازار هدف.", tag: "پرداخت و یکپارچه‌سازی" },
+  { icon: "◉", title: "ارزیابی دسترس‌پذیری و تجربه کاربری", desc: "بررسی محدود صفحات، فرم‌ها و مسیرهای اصلی سایت با فهرست اصلاحات اولویت‌بندی‌شده؛ بدون ادعای تأییدیه قانونی.", tag: "دسترس‌پذیری و UX" }
 ];
 
 const enServices = [
@@ -27,7 +28,8 @@ const enServices = [
   { icon: "✧", title: "Graphic & Brand Design", desc: "Logos, brand identity and graphic creative.", tag: "Design" },
   { icon: "◎", title: "Marketing & Advertising", desc: "Campaign planning, growth strategy and customer acquisition.", tag: "Marketing" },
   { icon: "⌖", title: "Expert Consulting", desc: "Technical and business advice with practical roadmaps.", tag: "Consulting" },
-  { icon: "⇄", title: "Payment Solutions", desc: "Assess payment methods and integration for target markets.", tag: "Payments & Integration" }
+  { icon: "⇄", title: "Payment Solutions", desc: "Assess payment methods and integration for target markets.", tag: "Payments & Integration" },
+  { icon: "◉", title: "Accessibility & Usability Snapshot", desc: "A limited review of key pages, forms and journeys with prioritized fixes; not a legal compliance assessment.", tag: "Accessibility & UX" }
 ];
 
 export default function Home() {
