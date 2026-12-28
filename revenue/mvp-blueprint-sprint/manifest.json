@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "slug": "mvp-blueprint-sprint",
+  "project": "Daramadsazan Space",
+  "type": "sub-branch",
+  "status": "hypothesis-designed-not-market-validated",
+  "created_on": "2026-12-28",
+  "score": {
+    "problem_severity": 14,
+    "demand_evidence": 7,
+    "product_fit": 14,
+    "time_to_first_customer": 11,
+    "cost": 9,
+    "distribution": 5,
+    "risk": 8,
+    "total": 68
+  },
+  "score_note": "Desk research only. Competitor service pages confirm that paid discovery/scoping is an established service category, but they do not prove demand or willingness to pay in this project's target market.",
+  "budget": 0,
+  "pricing": "not-set",
+  "payment_live": false,
+  "public_release": false,
+  "sources": [
+    "https://www.techuz.com/mvp-development/product-discovery/",
+    "https://intex-agency.com/services/product-discovery/",
+    "https://leanware.co/services/sprint-0"
+  ],
+  "owner_approval_required_for": [
+    "public_release",
+    "customer_outreach",
+    "pricing_commitment",
+    "payment_activation",
+    "contract",
+    "production_deploy"
+  ]
+}
