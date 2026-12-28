@@ -43,7 +43,7 @@ export default function AdminPage(){
   }});
   setActionBusy("");
   if(invokeError||data?.error){setError(data?.error||invokeError?.message||"صدور فاکتور انجام نشد.");return;}
-  setNotice("فاکتور "+data.invoice.invoice_number+" صادر شد. لینک مشتری: https://daramadsaza.ing.ng?order_id="+orderId);
+  setNotice("فاکتور "+data.invoice.invoice_number+" صادر شد. لینک عمومی مشتری پس از تأیید دامنه و انتشار نسخه عمومی فعال خواهد شد؛ فعلاً این فاکتور را برای پرداخت ارسال نکن.");
   await refresh();
  }
  async function verifyPayment(e:FormEvent,invoice:Invoice){
