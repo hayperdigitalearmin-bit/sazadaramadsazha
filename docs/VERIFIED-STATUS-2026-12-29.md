@@ -9,6 +9,7 @@ The project has a working bilingual storefront foundation, a connected Supabase 
 
 - GitHub repository: https://github.com/hayperdigitalearmin-bit/sazadaramadsazha
 - CI fix PR #6 was merged. The main-branch Storefront CI run completed successfully; npm install and npm run build both passed.
+- Invoice-link safety PR #13 was merged after its GitHub Actions build passed. The admin panel no longer displays the ing.ng profile URL as a customer invoice link; it warns the operator not to send an invoice until the public domain is verified.
 - Vercel project: daramadsazha; latest deployment is READY, but the project reports live=false, deployment target is not production, and SSO protection is enabled for all non-custom domains.
 - Vercel Git deployment context returned no linked projects. Automatic Git-to-Vercel deployment is therefore not verified, even though prior deployment records contain GitHub commit metadata.
 - Supabase project daramadsazha is ACTIVE_HEALTHY in eu-central-1.
@@ -24,7 +25,7 @@ The project has a working bilingual storefront foundation, a connected Supabase 
 - Customer confirmation deliberately returns redirect_enabled: false. No provider checkout or signed payment webhook has been connected.
 - The ing.ng payment page is a payment-details directory, not a payment processor or escrow service; its public description says funds move directly to the chosen bank/app/wallet and are not held or routed by ing.ng. Its documented payment.received webhook is for crypto arriving at a Pay Link wallet and is marked Pro. This does not establish a general bank/card processor or per-invoice reconciliation API.
 - Do not mark an order paid based on a browser redirect, customer screenshot, or self-reported receipt.
-- A code fix is in review to stop the admin panel from showing the ing.ng profile URL as if it were the public invoice page. Until a verified public site is available, the customer invoice link must not be sent.
+- The admin panel now explicitly warns not to send invoice links until the public storefront is reachable.
 
 ## Domain and public access blocker
 
