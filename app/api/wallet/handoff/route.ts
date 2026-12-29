@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       secret: projectSecret,
       ttlSeconds: 300
     });
-    return Response.json({ url });
+    return Response.json({ url }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     return Response.json({ error: "ساخت لینک امن کیف پول انجام نشد." }, { status: 503 });
   }
