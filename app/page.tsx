@@ -62,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>11+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
+      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>12+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
 
       <section className="services-section wrap" id="services">
         <div className="section-heading"><div><div className="eyebrow">{isFa ? "چه کاری انجام می‌دهیم؟" : "WHAT WE DO"}</div><h2>{isFa ? "خدماتی برای ساختن ایده‌های بزرگ" : "Services built around big ideas"}</h2></div><p>{isFa ? "خدمت موردنظرت را انتخاب کن؛ جزئیات و مسیر اجرا در مرحله ثبت سفارش مشخص می‌شود." : "Choose a service. We’ll shape the scope and delivery plan together."}</p></div>
