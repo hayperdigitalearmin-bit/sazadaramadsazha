@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent,useState } from "react";
+import { FormEvent,useEffect,useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -13,6 +13,26 @@ export default function AdminPage(){
  const [busy,setBusy]=useState(false),[allowed,setAllowed]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [amounts,setAmounts]=useState<Record<string,string>>({}),[currencies,setCurrencies]=useState<Record<string,string>>({}),[scopes,setScopes]=useState<Record<string,string>>({}),[delivery,setDelivery]=useState<Record<string,string>>({});
  const [references,setReferences]=useState<Record<string,string>>({}),[evidence,setEvidence]=useState<Record<string,string>>({}),[actionBusy,setActionBusy]=useState("");
+ useEffect(()=>{
+  let active=true;
+  async function restoreAdminSession(){
+   if(!supabase)return;
+   const {data:{session}}=await supabase.auth.getSession();
+   if(!active||!session?.user)return;
+   setBusy(true);
+   const {data:profile,error:profileError}=await supabase.from("profiles").select("role").eq("id",session.user.id).single();
+   if(!active)return;
+   if(profileError||profile?.role!=="admin"){
+    await supabase.auth.signOut();
+    if(active){setBusy(false);setError("این حساب هنوز دسترسی مدیر ندارد. پس از ورود، نقش مدیر باید از مسیر امن پایگاه داده تأیید شود.");}
+    return;
+   }
+   await refresh();
+   if(active){setAllowed(true);setBusy(false);}
+  }
+  void restoreAdminSession();
+  return ()=>{active=false;};
+ },[]);
  async function refresh(){
   if(!supabase)return;
   const {data:rows,error:ordersError}=await supabase.from("orders").select("id,status,currency,total,customer_id,created_at").order("created_at",{ascending:false}).limit(100);
@@ -27,6 +47,15 @@ export default function AdminPage(){
    attempts=data||[];
   }
   setInvoices((invoiceRows||[]).map((i:any)=>({...i,attempt_id:attempts.find(a=>a.invoice_id===i.id)?.id})));
+ }
+ async function signInWithGoogle(){
+  if(!supabase)return;
+  setBusy(true);setError("");setNotice("");
+  const {error:authError}=await supabase.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:window.location.origin+"/admin"}
+  });
+  if(authError){setBusy(false);setError(authError.message);}
  }
  async function signIn(e:FormEvent){
   e.preventDefault();if(!supabase)return;setBusy(true);setError("");setNotice("");
@@ -62,7 +91,7 @@ export default function AdminPage(){
    {!allowed?<><p>برای مشاهده سفارش‌ها با حساب مدیر وارد شو.</p><form onSubmit={signIn}><div className="form-grid">
     <div className="form-field full"><label>ایمیل مدیر</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username"/></div>
     <div className="form-field full"><label>رمز عبور</label><input type="password" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/></div>
-   </div><button className="form-submit" disabled={busy}>{busy?"در حال ورود...":"ورود امن مدیر"}</button></form></>:<>
+   </div><button className="form-submit" disabled={busy}>{busy?"در حال ورود...":"ورود امن مدیر"}</button></form><button type="button" className="form-submit" disabled={busy} onClick={()=>void signInWithGoogle()}>ورود با حساب Google</button><p style={{fontSize:11}}>ورود Google پس از فعال‌سازی Google Provider در Supabase و ثبت نشانی بازگشت مجاز کار می‌کند.</p></>:<>
     <div className="row" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}><p>آخرین ۱۰۰ سفارش و فاکتور</p><button type="button" onClick={()=>void refresh()}>به‌روزرسانی</button></div>
     <div className="order-list">{orders.map(o=><div className="order-row" key={o.id} style={{display:"block",padding:16}}>
       <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><div><strong>{o.id}</strong><br/><span>{new Date(o.created_at).toLocaleString("fa-IR")}</span></div><div><strong>{o.status}</strong><br/><span>{o.total??"در انتظار قیمت"} {o.currency}</span></div></div>
