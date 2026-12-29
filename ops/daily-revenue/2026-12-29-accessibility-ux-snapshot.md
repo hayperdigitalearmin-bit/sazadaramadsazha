@@ -86,3 +86,29 @@ Use placeholders [legal entity], [jurisdiction], [scope], [fee], [milestones], [
 - Recruitment: accessibility-aware frontend/UI reviewer brief prepared.
 - Contract: clause checklist only; legal review pending.
 - Blockers: verify domain ownership/DNS and live deployment; confirm jurisdiction and merchant eligibility; test public order route; establish privacy-safe intake; validate demand with five qualified prospects.
+
+
+## Operational audit addendum — 2026-12-29
+
+### GitHub and Vercel
+- PR #12 remains **Draft** and open; latest head `ecf32ce5f1b8fae8cdfa798e339c48686403901b`. Seven commits, six changed files. Storefront CI and both Payment Standard Validation runs passed.
+- A Vercel Preview deployment from that exact commit completed with `READY`: https://daramadsazha-awbhsfx6l-esi3729-1365.vercel.app . It is protected by Vercel SSO, so public fetches return login_required. No production deployment or alias promotion was performed.
+- The current production alias still serves an older deployment. Its public `/order` route returns 404 even though `app/order/page.tsx` exists in the repository. `/admin`, `/robots.txt`, and `/sitemap.xml` also returned 404 on that production alias during this audit.
+- Vercel lists `daramadsaza.ing.ng` as attached but `verified=false`; its TXT challenge is pending. `www.daramadsaza.ing.ng` was unreachable. The apex currently renders a separate payment page with WhatsApp, PayPal and a static crypto address; do not treat these as verified merchant checkout endpoints.
+- Vercel preview build reached READY, with non-blocking npm warnings about an unknown `cache-dir` config, React/ReactDOM peer-version resolution (18.3.1 vs 19.1.1), and the `sharp` install script not yet approved. Investigate before standardizing dependencies; do not blindly change React versions.
+
+### Supabase readiness and security
+- Supabase project `daramadsazha` is `ACTIVE_HEALTHY`. The inspected public tables have RLS enabled. Supabase's completed security checks returned no security findings.
+- Performance lint reported 14 multiple-permissive-policy warnings, one unindexed foreign key, and 19 unused indexes. These are performance findings, not a reported security vulnerability; review and consolidate only with a tested migration.
+- The database currently has 11 active services and 11 categories. All 11 services use `pricing_mode=quote` with no starting price. The new accessibility snapshot appears as the 12th homepage card in this PR but is not yet in the database catalog, so it will not be selectable in the current Supabase-backed order form until a reviewed database migration/seed is applied.
+- Current table counts show no orders, invoices, payment attempts, collaborator applications or profiles in the public schema snapshot. No customer data was read or modified.
+- Three Edge Functions are active and require JWT verification: `admin-issue-invoice`, `admin-verify-payment`, and `customer-confirm-invoice`. The admin functions explicitly check the authenticated profile's admin role. Payment verification is manual reconciliation with provider reference plus HTTPS evidence; no automatic gateway settlement is connected.
+- `customer-confirm-invoice` returns `redirect_enabled=false` and still names `https://daramadsaza.ing.ng` as the inactive payment destination. This differs from the requested `www` hostname and must not be activated until the endpoint, merchant eligibility and settlement method are independently verified.
+
+### Production content mismatch — owner review required
+- The public production homepage currently displays eight fixed-price packages in EUR, while the GitHub source homepage does not contain that package section and the Supabase service catalog is quote-only with null starting prices. This is a material content/pricing mismatch. Do not merge or publish a new storefront until the owner decides which package catalogue and prices are authoritative and the database/order form are aligned.
+
+### Actions deliberately not taken
+- No Supabase schema, data, policies, Auth settings, Edge Functions or secrets changed.
+- No DNS/domain verification, payment redirect, checkout, production promotion, PR merge, public outreach or collaborator data collection performed.
+- PR #12 remains Draft pending owner review of the offer copy, production pricing/content consistency and the database catalog entry.
