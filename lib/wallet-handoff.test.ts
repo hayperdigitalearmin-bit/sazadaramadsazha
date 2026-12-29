@@ -44,4 +44,5 @@ test("rejects weak secrets, invalid amount, currency, and expiry", () => {
   assert.throws(() => buildSignedWalletUrl({ ...base, amountMinor: 0 }));
   assert.throws(() => buildSignedWalletUrl({ ...base, currency: "USDT" }));
   assert.throws(() => buildSignedWalletUrl({ ...base, ttlSeconds: 601 }));
+  assert.throws(() => buildSignedWalletUrl({ ...base, amountMinor: Number.MAX_SAFE_INTEGER }));
 });
