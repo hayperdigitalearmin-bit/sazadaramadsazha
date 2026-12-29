@@ -59,7 +59,7 @@ export function buildSignedWalletUrl(input: WalletHandoffInput): string {
   }
 
   const amount = formatMinorUnits(amountMinor, currency);
-  if (!/^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,2})?$/.test(amount)) {
+  if (!/^(0|[1-9][0-9]{0,8})([.][0-9]{1,2})?$/.test(amount)) {
     throw new TypeError("Amount exceeds the central wallet's supported precision or range");
   }
   const expires = String(nowSeconds + ttlSeconds);
