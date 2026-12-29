@@ -13,7 +13,8 @@ const faServices = [
   { icon: "✧", title: "طراحی گرافیک و هویت بصری", desc: "طراحی لوگو، هویت برند و محتوای گرافیکی.", tag: "طراحی" },
   { icon: "◎", title: "بازاریابی و تبلیغات", desc: "طراحی کمپین، برنامه رشد و جذب مشتری.", tag: "بازاریابی" },
   { icon: "⌖", title: "مشاوره تخصصی", desc: "مشاوره فنی و کسب‌وکار و تدوین نقشه راه اجرا.", tag: "مشاوره" },
-  { icon: "⇄", title: "راهکارهای پرداخت", desc: "بررسی و طراحی اتصال روش‌های پرداخت متناسب با بازار هدف.", tag: "پرداخت و یکپارچه‌سازی" }
+  { icon: "⇄", title: "راهکارهای پرداخت", desc: "بررسی و طراحی اتصال روش‌های پرداخت متناسب با بازار هدف.", tag: "پرداخت و یکپارچه‌سازی" },
+  { icon: "◉", title: "ارزیابی دسترس‌پذیری و تجربه کاربری", desc: "بررسی محدود صفحات، فرم‌ها و مسیرهای اصلی سایت با فهرست اصلاحات اولویت‌بندی‌شده؛ بدون ادعای تأییدیه قانونی.", tag: "دسترس‌پذیری و UX" }
 ];
 
 const enServices = [
@@ -27,7 +28,8 @@ const enServices = [
   { icon: "✧", title: "Graphic & Brand Design", desc: "Logos, brand identity and graphic creative.", tag: "Design" },
   { icon: "◎", title: "Marketing & Advertising", desc: "Campaign planning, growth strategy and customer acquisition.", tag: "Marketing" },
   { icon: "⌖", title: "Expert Consulting", desc: "Technical and business advice with practical roadmaps.", tag: "Consulting" },
-  { icon: "⇄", title: "Payment Solutions", desc: "Assess payment methods and integration for target markets.", tag: "Payments & Integration" }
+  { icon: "⇄", title: "Payment Solutions", desc: "Assess payment methods and integration for target markets.", tag: "Payments & Integration" },
+  { icon: "◉", title: "Accessibility & Usability Snapshot", desc: "A limited review of key pages, forms and journeys with prioritized fixes; not a legal compliance assessment.", tag: "Accessibility & UX" }
 ];
 
 export default function Home() {
@@ -60,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>11+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
+      <section className="metrics wrap"><div><strong>01</strong><span>{isFa ? "یک مسیر برای ایده‌ها" : "One home for ideas"}</span></div><div><strong>12+</strong><span>{isFa ? "دسته خدمات" : "Service categories"}</span></div><div><strong>∞</strong><span>{isFa ? "امکان توسعه و همکاری" : "Room to grow"}</span></div></section>
 
       <section className="services-section wrap" id="services">
         <div className="section-heading"><div><div className="eyebrow">{isFa ? "چه کاری انجام می‌دهیم؟" : "WHAT WE DO"}</div><h2>{isFa ? "خدماتی برای ساختن ایده‌های بزرگ" : "Services built around big ideas"}</h2></div><p>{isFa ? "خدمت موردنظرت را انتخاب کن؛ جزئیات و مسیر اجرا در مرحله ثبت سفارش مشخص می‌شود." : "Choose a service. We’ll shape the scope and delivery plan together."}</p></div>
