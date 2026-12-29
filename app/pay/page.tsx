@@ -25,6 +25,7 @@ export default function PayPage() {
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [busy, setBusy] = useState(true);
   const [confirming, setConfirming] = useState(false);
+  const [handoffBusy, setHandoffBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [signedIn, setSignedIn] = useState(false);
@@ -68,7 +69,34 @@ export default function PayPage() {
       return;
     }
     setInvoice({ ...invoice, status: "confirmed" });
-    setMessage("مبلغ و شرایط فاکتور ثبت شد. هنوز روش پرداخت خودکار به این فاکتور متصل نشده است؛ پرداخت را تا اعلام روش رسمی انجام نده.");
+    setMessage("مبلغ و شرایط فاکتور ثبت شد. پرداخت فقط پس از فعال‌شدن و بررسی اتصال کیف پول مرکزی امکان‌پذیر است.");
+  }
+
+  async function continueToCentralWallet() {
+    if (!supabase || !invoice || invoice.status !== "confirmed") return;
+    setHandoffBusy(true); setError(""); setMessage("");
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token;
+      if (sessionError || !accessToken) throw new Error("نشست مشتری معتبر نیست؛ دوباره وارد حساب شو.");
+
+      const response = await fetch("/api/wallet/handoff", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`
+        },
+        body: JSON.stringify({ invoiceId: invoice.id })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || typeof result.url !== "string") {
+        throw new Error(result.error || "ساخت لینک کیف پول انجام نشد.");
+      }
+      window.location.assign(result.url);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "اتصال به کیف پول انجام نشد.");
+      setHandoffBusy(false);
+    }
   }
 
   return <main className="site fa" dir="rtl">
@@ -88,7 +116,10 @@ export default function PayPage() {
           {invoice.snapshot?.scope && <p>{invoice.snapshot.scope}</p>}
           {invoice.snapshot?.delivery_days && <p>زمان تحویل: {invoice.snapshot.delivery_days} روز کاری</p>}
           {invoice.status === "issued" && <button className="form-submit" disabled={confirming} onClick={confirmInvoice}>{confirming ? "در حال ثبت تأیید..." : "مبلغ و شرایط فاکتور را تأیید می‌کنم"}</button>}
-          {invoice.status === "confirmed" && <div className="form-note">فاکتور تأیید شده است؛ وضعیت سفارش هنوز «در انتظار پرداخت» است. درگاه یا روش پرداختِ قابل‌تأیید هنوز به این فاکتور متصل نشده است.</div>}
+          {invoice.status === "confirmed" && <>
+            <div className="form-note">فاکتور تأیید شده است؛ وضعیت سفارش هنوز «در انتظار پرداخت» است. تأیید مبلغ به معنی پرداخت نیست.</div>
+            {process.env.NEXT_PUBLIC_WALLET_HANDOFF_ENABLED === "true" && <button className="form-submit" disabled={handoffBusy} onClick={continueToCentralWallet}>{handoffBusy ? "در حال اتصال..." : "ادامه به کیف پول مرکزی"}</button>}
+          </>}
           {invoice.status === "paid" && <div className="form-note">پرداخت با مدرک مستقل تأیید شده است.</div>}
           {["expired","cancelled"].includes(invoice.status) && <div className="form-error">این فاکتور قابل پرداخت نیست. با پشتیبانی تماس بگیر.</div>}
         </> : null}
