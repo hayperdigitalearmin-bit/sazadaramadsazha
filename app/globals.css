@@ -28,3 +28,21 @@
 .order-row{border:1px solid var(--line);border-radius:12px;padding:15px;background:rgba(5,10,25,.35);display:flex;justify-content:space-between;gap:15px;align-items:center}
 .order-row strong{font-size:13px}.order-row span{font-size:11px;color:#9fa9c1}
 @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.form-top{align-items:flex-start;gap:12px}.order-row{align-items:flex-start;flex-direction:column}}
+
+/* Public demo-only presentation */
+.demo-pill{border:1px solid rgba(91,227,237,.35);background:rgba(91,227,237,.08);color:#8cebf0;border-radius:30px;padding:8px 14px;font-size:11px;font-weight:700}
+.demo-site .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.demo-site .service-card,.demo-site .process-grid article{border:1px solid var(--line);background:rgba(17,22,42,.72);border-radius:18px;padding:22px;min-height:190px}
+.demo-site .service-icon{font-size:26px;color:var(--cyan);margin-bottom:12px}
+.demo-site .service-card h3,.demo-site .process-grid h3{font-size:16px;margin:0 0 9px}
+.demo-site .service-card p,.demo-site .process-grid p,.demo-site .about-section p{color:var(--muted);font-size:13px;line-height:2}
+.demo-site .demo-label{display:inline-block;margin-top:12px;color:#a89bff;font-size:10px}
+.demo-site .process-section,.demo-site .about-section{padding-block:75px 35px;position:relative;z-index:1}
+.demo-site .process-section h2,.demo-site .about-section h2{font-size:30px;margin:12px 0 26px}
+.demo-site .process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.demo-site .process-grid article{min-height:150px}
+.demo-site .process-grid b{color:var(--cyan);font:800 22px 'DM Sans'}
+.demo-site .about-section p{max-width:760px}
+.demo-site .demo-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-block:25px;color:var(--muted);font-size:11px;position:relative;z-index:1}
+@media(max-width:760px){.demo-site .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-site .process-grid{grid-template-columns:1fr}.demo-site .nav-links{display:none}.demo-site .hero{grid-template-columns:1fr;gap:0}.demo-site .hero-art{height:300px}.demo-site .demo-footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.demo-site .service-grid{grid-template-columns:1fr}.demo-site .hero h1{font-size:42px}}
