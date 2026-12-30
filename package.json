@@ -6,11 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:wallet-handoff": "node --experimental-strip-types --test lib/wallet-handoff.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
-    "next": "15.5.9",
+    "next": "15.5.31",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
