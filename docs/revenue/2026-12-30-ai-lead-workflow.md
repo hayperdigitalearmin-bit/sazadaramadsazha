@@ -155,3 +155,31 @@ Status: draft; form not submitted.
 - GitHub Services & Channel Partners: https://github.com/partners/service-channel-partners
 - Vercel for Startups: https://vercel.com/startups
 - Cloudflare for Startups: https://www.cloudflare.com/startups/
+
+
+## External delivery collaborators (public organization channels only)
+These are potential delivery/subcontracting counterparts, not existing partners. No contact has been made and no repository/account access is offered.
+
+| Rank | Organization | Public evidence | Fit | Safe contact route |
+|---|---|---|---|---|
+| A | Makeitfuture | Listed in the n8n Service Partner Directory as a certified n8n partner; offers AI workflow automation, multi-step agents and process consulting. | Strongest for architecture review or a scoped subcontractor on complex n8n work. Their directory budget bands are above the proposed starter offer, so use only for technical escalation, not routine low-budget delivery. | Public n8n partner profile: https://experts.n8n.io/partner/makeitfuture |
+| B | Seamless Automation | Listed in Make's official Partner Directory; certified, covers several regions and describes CRM/automation implementation and team training. | Relevant for Make integrations, QA and handover; English-language capability is listed. | Official Make partner contact form: https://www.make.com/partners-directory/seamless-automation |
+| C | Advanced Workflows | Listed in Make's official directory as a certified partner in Poland; offers consulting, training, basic and enterprise workflow automation. | Potential implementation or review partner for a later scoped project. | Official Make partner profile: https://www.make.com/en/partners-directory/advance-workflows |
+| D | Goodspeed | Listed in n8n directory as a UK-based certified Expert Partner, accepting new clients, with AI and workflow design services; published project budget bands start at $10,000. | Strong technical reference / high-end escalation only; poor fit for a low-cost starter implementation. | Official n8n partner profile: https://experts.n8n.io/partner/goodspeed |
+
+### Tailored contact-form drafts (not submitted)
+**Makeitfuture — n8n partner directory profile**
+Hello Makeitfuture team,
+We are developing a bilingual, small-business lead-intake and follow-up workflow offer. The first version is deliberately narrow: one enquiry source, one customer-owned lead destination, internal notification, human-approved follow-up and documented testing. Your n8n partner profile describes end-to-end workflow and AI integration work. Would you be open to discussing a limited architecture review or a future subcontracting arrangement for cases that exceed our starter scope? This is an exploratory, non-binding inquiry; we are not claiming an existing partnership or offering exclusivity.
+— Daramadsazha Space
+
+**Seamless Automation — Make partner contact form**
+Hello Seamless Automation team,
+We are preparing a small-business workflow service focused on reliable lead capture, CRM handoff and human-reviewed follow-up. Your Make partner profile highlights CRM integrations, process setup and customer training across multiple regions. We would like to understand whether you consider narrowly scoped implementation or QA collaborations, and what evidence or minimum project scope you require. This is an exploratory, non-binding inquiry only; no fees, delivery dates or access arrangements are proposed.
+— Daramadsazha Space
+
+### Designer and marketer sourcing
+- Designer prospect profile: independent product/UI designer with a public portfolio showing bilingual RTL/LTR forms, service landing pages and accessible form states. No individual selected or contacted because no sufficiently verified public organizational contact channel was found.
+- Marketer prospect profile: small B2B growth/content studio with public case studies for local-service lead generation, CRM nurture and measurable funnel reporting. No individual selected or contacted for the same verification reason.
+- Developer prospect profile: n8n/Make automation agency with public case studies and customer-owned deployment practice; the named directory entries above are the first shortlist.
+- QA prospect profile: independent QA/accessibility tester with evidence of API, webhook, retry and privacy testing; no individual selected without portfolio verification.
