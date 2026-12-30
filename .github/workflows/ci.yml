@@ -15,5 +15,9 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { const titles=(v.via||[]).map(x=>typeof x==="string"?x:x.title).join("; "); console.log(JSON.stringify({package:name,severity:v.severity,isDirect:v.isDirect,fixAvailable:v.fixAvailable,advisories:titles})); }'
       - run: npm run test:wallet-handoff
       - run: npm run build
