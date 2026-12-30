@@ -17,7 +17,7 @@ export function formatMinorUnits(amountMinor: number, currency: string): string 
   }
   const decimals = currency === "IRR" ? 0 : 2;
   const value = BigInt(amountMinor);
-  const divisor = 10n ** BigInt(decimals);
+  const divisor = BigInt(10) ** BigInt(decimals);
   const whole = value / divisor;
   if (decimals === 0) return whole.toString();
   const fraction = (value % divisor).toString().padStart(decimals, "0");
