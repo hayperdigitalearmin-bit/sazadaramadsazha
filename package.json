@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:wallet-handoff": "node --experimental-strip-types --test lib/wallet-handoff.test.ts"
+    "test:wallet-handoff": "node --experimental-strip-types --test lib/wallet-handoff.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
