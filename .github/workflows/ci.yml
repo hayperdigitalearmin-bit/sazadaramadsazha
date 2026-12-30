@@ -18,6 +18,6 @@ jobs:
       - name: Report dependency audit findings
         run: |
           npm audit --json > /tmp/npm-audit.json || true
-          node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { const titles=(v.via||[]).map(x=>typeof x==="string"?x:x.title).join("; "); console.log(JSON.stringify({package:name,severity:v.severity,isDirect:v.isDirect,fixAvailable:v.fixAvailable,advisories:titles})); }'
+          node -e 'try { const a=JSON.parse(require("fs").readFileSync("/tmp/npm-audit.json","utf8")); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { const titles=(v.via||[]).map(x=>typeof x==="string"?x:x.title).join("; "); console.log(JSON.stringify({package:name,severity:v.severity,isDirect:v.isDirect,fixAvailable:v.fixAvailable,advisories:titles})); } } catch { console.log("npm audit detail report unavailable"); }'
       - run: npm run test:wallet-handoff
       - run: npm run build
