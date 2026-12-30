@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent,useState } from "react";
+import { FormEvent,useEffect,useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -13,6 +13,7 @@ export default function AdminPage(){
  const [busy,setBusy]=useState(false),[allowed,setAllowed]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [amounts,setAmounts]=useState<Record<string,string>>({}),[currencies,setCurrencies]=useState<Record<string,string>>({}),[scopes,setScopes]=useState<Record<string,string>>({}),[delivery,setDelivery]=useState<Record<string,string>>({});
  const [references,setReferences]=useState<Record<string,string>>({}),[evidence,setEvidence]=useState<Record<string,string>>({}),[actionBusy,setActionBusy]=useState("");
+ useEffect(()=>{let active=true;(async()=>{if(!supabase)return;const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {data:profile}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();if(active&&profile?.role==="admin"){setAllowed(true);await refresh();}})();return()=>{active=false;};},[]);
  async function refresh(){
   if(!supabase)return;
   const {data:rows,error:ordersError}=await supabase.from("orders").select("id,status,currency,total,customer_id,created_at").order("created_at",{ascending:false}).limit(100);

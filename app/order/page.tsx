@@ -34,7 +34,7 @@ export default function OrderPage() {
     e.preventDefault(); if(!supabase)return;
     setBusy(true);setError("");setMessage("");
     const result=mode==="signup"
-      ? await supabase.auth.signUp({email,password,options:{data:{display_name:displayName,locale:"fa"}}})
+      ? await supabase.auth.signUp({email,password,options:{data:{display_name:displayName,locale:"fa"},emailRedirectTo:window.location.origin + "/auth/callback?next=/dashboard"}})
       : await supabase.auth.signInWithPassword({email,password});
     setBusy(false);
     if(result.error){setError(result.error.message);return;}
